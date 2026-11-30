@@ -1197,3 +1197,25 @@ footer span a {
     flex-direction: column;
   }
 }
+
+/* Tablas comparativas del blog */
+.post table {
+  width: 100%;
+  margin: 20px 0 8px;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.post th,
+.post td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  text-align: left;
+  vertical-align: top;
+}
+.post thead th {
+  font-weight: 650;
+}
+.post tbody td:first-child {
+  color: var(--muted);
+}

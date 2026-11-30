@@ -45,6 +45,8 @@ PAIRS = [
     ("Sí. Todas las pistas comparten el mismo reloj: arrancan en el mismo instante y duran lo mismo, así que en el editor se alinean poniéndolas al inicio de la línea de tiempo.",
      "Yes. All tracks share one clock: they start at the same instant and have the same length, so in your editor you just drop them at the start of the timeline and they line up."),
     ("¿Es una alternativa a Loom o a OBS?", "Is it an alternative to Loom or OBS?"),
+    ('Sirve para lo mismo que usás un grabador de pantalla con cámara, pero con otro resultado: en vez de un solo video con la cámara pegada, te deja cada fuente en su archivo. Es más simple que OBS (no hay escenas que configurar) y, a diferencia de Loom, graba en tu computadora sin cuenta ni límite de tiempo. <a href="blog/alternativa-gratis-a-loom-windows/">Comparación completa con Loom</a>.</p>',
+     'It covers the same job as a screen recorder with a webcam overlay, with a different result: instead of one video with the camera burned in, you get each source as its own file. It is simpler than OBS (no scenes to set up) and, unlike Loom, it records on your computer with no account and no time limit. <a href="blog/free-loom-alternative-windows/">Full comparison with Loom</a>.</p>'),
     ("Sirve para lo mismo que usás un grabador de pantalla con cámara, pero con otro resultado: en vez de un solo video con la cámara pegada, te deja cada fuente en su archivo. Es más simple que OBS (no hay escenas que configurar) y, a diferencia de Loom, graba en tu computadora sin cuenta.",
      "It covers the same job as a screen recorder with a webcam overlay, with a different result: instead of one video with the camera burned in, you get each source as its own file. It is simpler than OBS (no scenes to set up) and, unlike Loom, it records on your computer with no account."),
     ("¿En qué se diferencia de otros grabadores de pantalla?", "How is it different from other screen recorders?"),
@@ -188,6 +190,7 @@ PAIRS = [
     ("Contanos tu proyecto", "Tell us about your project"),
     ("Ver proyectos", "See our work"),
     ("Dualrec · hecho por <a", "Dualrec · made by <a"),
+    ('<a href="blog/alternativa-gratis-a-loom-windows/">Alternativa gratis a Loom</a>', '<a href="blog/free-loom-alternative-windows/">Free Loom alternative</a>'),
     ("Código en GitHub", "Code on GitHub"),
     (">Versiones<", ">Releases<"),
 ]
