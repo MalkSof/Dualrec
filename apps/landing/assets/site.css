@@ -1219,3 +1219,29 @@ footer span a {
 .post tbody td:first-child {
   color: var(--muted);
 }
+
+/* Pedidos de ejemplo en las notas del blog */
+.post blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent, #ff4d6d);
+  background: rgba(127, 127, 127, 0.08);
+  border-radius: 0 10px 10px 0;
+}
+.post blockquote p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .post table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 14.5px;
+  }
+  .post th,
+  .post td {
+    padding: 8px 9px;
+    min-width: 88px;
+  }
+}

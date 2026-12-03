@@ -14,10 +14,10 @@ SITE = "https://dualrec.malkadigital.com/"
 # (español, inglés). Se reemplazan en este orden; cada uno tiene que aparecer.
 PAIRS = [
     ('<html lang="es">', '<html lang="en">'),
-    ("<title>Dualrec — Grabador de pantalla y cámara por separado, gratis para Windows</title>",
-     "<title>Dualrec — Free screen and webcam recorder for Windows with separate tracks</title>"),
-    ("Grabador de pantalla y cámara para Windows que guarda pantalla, cámara, micrófono y audio del sistema en archivos separados y sincronizados, listos para editar. Gratis, sin registro y sin marca de agua.",
-     "Free screen and webcam recorder for Windows. Saves screen, camera, microphone and system audio as separate, synced files that are ready to edit. No sign-up, no watermark."),
+    ("<title>Dualrec: grabador de pantalla y cámara gratis para Windows</title>",
+     "<title>Dualrec: free screen and webcam recorder for Windows</title>"),
+    ("Grabador gratis para Windows que guarda pantalla, cámara, micrófono y audio del sistema en archivos separados. Sin registro ni marca de agua.",
+     "Free Windows recorder that saves screen, webcam, microphone and system audio as separate files. No sign-up, no watermark."),
     (f'<link rel="canonical" href="{SITE}" />', f'<link rel="canonical" href="{SITE}en/" />'),
     ('content="Dualrec — Grabar pantalla y cámara por separado"', 'content="Dualrec — Record your screen and webcam as separate files"'),
     ("Una grabación, cuatro archivos sincronizados: pantalla, cámara, micrófono y audio del sistema. Gratis para Windows.",
@@ -190,6 +190,7 @@ PAIRS = [
     ("Contanos tu proyecto", "Tell us about your project"),
     ("Ver proyectos", "See our work"),
     ("Dualrec · hecho por <a", "Dualrec · made by <a"),
+    ('<a href="blog/convertir-clase-grabada-en-reels/">De clase grabada a reels</a>', '<a href="blog/turn-recorded-class-into-reels/">Recorded class to reels</a>'),
     ('<a href="blog/alternativa-gratis-a-loom-windows/">Alternativa gratis a Loom</a>', '<a href="blog/free-loom-alternative-windows/">Free Loom alternative</a>'),
     ("Código en GitHub", "Code on GitHub"),
     (">Versiones<", ">Releases<"),

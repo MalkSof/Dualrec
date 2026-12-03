@@ -5,14 +5,21 @@
     <link>https://dualrec.malkadigital.com/blog/</link>
     <description>Guías y consejos para grabar la pantalla y la cámara en Windows, editar con pistas separadas y sacar videos horizontales y verticales de una misma grabación.</description>
     <language>es-AR</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://dualrec.malkadigital.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Alternativa gratis a Loom para Windows: sin cuenta y sin límite de 5 minutos</title>
+      <title>Cómo convertir una clase grabada en reels con IA</title>
+      <link>https://dualrec.malkadigital.com/blog/convertir-clase-grabada-en-reels/</link>
+      <guid isPermaLink="true">https://dualrec.malkadigital.com/blog/convertir-clase-grabada-en-reels/</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Guía para profes, coaches y creadores de cursos: grabá tu clase con Dualrec y pedile a Claude reels verticales con subtítulos, sin silencios y con la cámara abajo.</description>
+    </item>
+    <item>
+      <title>5 alternativas gratis a Loom para Windows (2026)</title>
       <link>https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows/</link>
       <guid isPermaLink="true">https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows/</guid>
       <pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
-      <description>¿Buscás una alternativa gratis a Loom? Dualrec graba pantalla y cámara en Windows sin cuenta, sin límite de tiempo y sin marca de agua, y guarda cada fuente en su archivo. Comparación honesta.</description>
+      <description>Comparamos 5 alternativas gratis a Loom para Windows: OBS, ShareX, Clipchamp, ScreenPal y Dualrec. Límites de tiempo, cuenta, link y para quién sirve cada una.</description>
     </item>
     <item>
       <title>Cómo armar videos y reels con IA: Dualrec conectado a Claude</title>

@@ -1,0 +1,69 @@
+<!--
+slug: turn-recorded-class-into-reels
+title: How to turn a recorded class into reels with AI
+description: A guide for teachers, coaches and course creators: record your class with Dualrec and ask Claude for vertical reels with captions, no silences and the camera below.
+date: 2026-12-03
+-->
+<p>A one-hour class almost always has five to ten moments that stand on their own: a common mistake, an example with numbers, the answer to a good question. Those 30 to 60 second pieces are the reels that bring in new students. The problem is that finding them, cutting them and captioning them takes hours.</p>
+<p>This guide shows how to do it in minutes: you record the class with <strong>Dualrec</strong>, which is free, and ask <strong>Claude</strong> to build the reels. The AI cuts, frames, removes the silences, adds the title and the captions, and exports videos ready for Instagram, TikTok or YouTube Shorts.</p>
+
+<h2>Why record the class as separate tracks</h2>
+<p>A vertical reel has little room. If the camera is burned into the screen in a single video, cropping it to vertical either covers what you are showing with your face or cuts your face out. Dualrec saves the screen and the camera as <strong>separate, synced files</strong>, so the reel can put the screen on top, zoomed in so the text is readable, and your face below at full size. The details are in <a href="{{post:pistas-separadas}}">why recording separate tracks makes editing easier</a>.</p>
+
+<h2>Step 1: record the class with Dualrec</h2>
+<ol>
+  <li><a href="{{download}}">Download Dualrec</a> and install it. It runs on Windows 10 and 11, with no account.</li>
+  <li>Pick the screen, the camera and the microphone. If the class runs on Zoom or Meet, turn on system audio too so students' questions are heard.</li>
+  <li>Press <strong>Record</strong>, or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>. <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> pauses during breaks.</li>
+  <li>When you finish, press <strong>Stop</strong> and give it a name you will recognize, such as "Class 3: funnels".</li>
+</ol>
+<p>One tip that makes a big difference: when you say something you know is good, note the minute. It will save you time in step 3.</p>
+
+<h2>Step 2: connect Dualrec to Claude</h2>
+<p>In Dualrec, open the <strong>Claude (AI)</strong> section and click <strong>Connect to Claude Desktop</strong>. Restart Claude and you are set: from then on Claude can see your recordings, look at frames of the screen and the camera, and export videos. Everything is processed on your computer; the video files are not uploaded anywhere. More in <a href="{{post:editar-con-claude}}">how to edit videos with Claude</a>.</p>
+
+<h2>Step 3: tell Claude which parts are worth it</h2>
+<p>One thing worth knowing: <strong>Claude does not hear the audio</strong>. It knows which stretches you are speaking in, because Dualrec detects them from the microphone, and it can look at frames to see what you are showing. But it does not know what you say.</p>
+<p>So, to pick the right moments, give it one of these three things:</p>
+<ul>
+  <li><strong>The class transcript.</strong> Zoom, Meet and Teams generate one if you turn it on, and YouTube creates one automatically if you upload the class as an unlisted video. With timestamps is ideal.</li>
+  <li><strong>The minutes you noted</strong> and what each one is about.</li>
+  <li><strong>The class outline</strong>, so Claude can look through the frames for where each topic appears.</li>
+</ul>
+
+<h2>Step 4: ask for the reels</h2>
+<p>With the recording and the information from step 3, write something like this to Claude:</p>
+<blockquote><p>With Dualrec, from my recording "Class 3: funnels", make 3 vertical reels of 30 to 60 seconds. Screen on top and camera below, cut the silences and give each one a short hook title. The good moments are: minute 4, the most common mistake; minute 18, the example with numbers; minute 32, the question about pricing. Use this transcript for the captions: (paste the text).</p></blockquote>
+<p>Claude builds each reel separately and saves them in that recording's exports folder. To adjust something, just ask: "in the second one, zoom the screen in more", "drop the first 3 seconds" or "make the title shorter".</p>
+<p>Shortcut: when you stop a recording, Dualrec shows a ready-made request under the <strong>Copy request</strong> button. Paste it into Claude and add the minutes or the transcript.</p>
+
+<h2>Step 5: the captions</h2>
+<p>Captions are burned into the video, which works best on social media because most people watch with the sound off. Since Claude does not hear, the text comes from what you give it:</p>
+<ul>
+  <li>With a <strong>timestamped transcript</strong>, the captions are synced precisely.</li>
+  <li>With <strong>plain text</strong>, Claude spreads it over the stretches where it detected your voice. It works well for short sentences, but check it.</li>
+</ul>
+<p>Automatic transcription inside Dualrec is in development.</p>
+
+<h2>Which moments of a class work as a reel</h2>
+<ul>
+  <li><strong>The most common mistake</strong> your students make, and how to avoid it.</li>
+  <li><strong>An example with numbers</strong>, or a before and after.</li>
+  <li><strong>A real student question</strong> with your answer. This is where system audio helps.</li>
+  <li><strong>A short rule</strong> that fits in one sentence.</li>
+  <li><strong>A contrarian opinion</strong> about your field, well argued.</li>
+</ul>
+<p>What usually does not work: introductions, explanations that depend on something said earlier, and moments where the screen is readable but your face is not visible.</p>
+
+<h2>If you also want the long video</h2>
+<p>From the same recording you can ask for the horizontal version for YouTube or your course platform: "make a horizontal video of the whole class, with the camera in a bubble at the bottom right and the silences removed". One recording, every format. More ideas in <a href="{{post:videos-verticales}}">how to make Reels and Shorts from a screen recording</a>.</p>
+
+<!-- faq -->
+<h3>Does it work with a class I already recorded on Zoom?</h3>
+<p>Not directly for now: Claude works with recordings made with Dualrec, which keep each source separate. For your next classes, record with Dualrec while you teach on Zoom or Meet.</p>
+<h3>Does Claude hear what I say in the class?</h3>
+<p>No. It detects which stretches you speak in and can see frames of the screen and the camera, but what you say comes from the transcript or the directions you give it.</p>
+<h3>Are my classes uploaded to the internet?</h3>
+<p>No. Dualrec records and exports on your computer. Claude only receives the recording details and the frames it asks to look at.</p>
+<h3>How much does it cost?</h3>
+<p>Dualrec is free, with no watermark and no time limit. For the AI editing you need Claude Desktop.</p>
