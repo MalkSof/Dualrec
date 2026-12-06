@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://malkadigital.com/#organization",
+      "name": "Malka Digital",
+      "url": "https://malkadigital.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dualrec.malkadigital.com/#website",
+      "name": "Dualrec",
+      "url": "https://dualrec.malkadigital.com/",
+      "inLanguage": ["es", "en"],
+      "publisher": { "@id": "https://malkadigital.com/#organization" }
+    }
+  ]
+}

@@ -5,8 +5,22 @@
     <link>https://dualrec.malkadigital.com/en/blog/</link>
     <description>Guides and tips for recording your screen and webcam on Windows, editing with separate tracks and getting horizontal and vertical videos out of one recording.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://dualrec.malkadigital.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to record a Google Meet call for free on Windows</title>
+      <link>https://dualrec.malkadigital.com/en/blog/record-google-meet-free-windows/</link>
+      <guid isPermaLink="true">https://dualrec.malkadigital.com/en/blog/record-google-meet-free-windows/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Meet only records on some paid plans and usually only for the organizer. How to record the call with audio and webcam from your own computer, for free and with no account.</description>
+    </item>
+    <item>
+      <title>Loom vs OBS: which one to record your screen and webcam (2026)</title>
+      <link>https://dualrec.malkadigital.com/en/blog/loom-vs-obs/</link>
+      <guid isPermaLink="true">https://dualrec.malkadigital.com/en/blog/loom-vs-obs/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Loom is fast and gives you a link, but its free plan stops at 5 minutes. OBS has no limits, but it takes setup. When each one fits, and what to use if you want the webcam as its own file.</description>
+    </item>
     <item>
       <title>How to turn a recorded class into reels with AI</title>
       <link>https://dualrec.malkadigital.com/en/blog/turn-recorded-class-into-reels/</link>

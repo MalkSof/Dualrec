@@ -31,6 +31,8 @@ Key facts:
 - [Make videos and Reels with AI: Dualrec connected to Claude](https://dualrec.malkadigital.com/en/blog/edit-videos-with-claude-ai-mcp/): the MCP connector, how to connect it and what to ask for
 - [5 free Loom alternatives for Windows (2026)](https://dualrec.malkadigital.com/en/blog/free-loom-alternative-windows/): OBS, ShareX, Clipchamp, ScreenPal and Dualrec compared by time limit, account and share link
 - [How to turn a recorded class into reels with AI](https://dualrec.malkadigital.com/en/blog/turn-recorded-class-into-reels/): record with Dualrec, give Claude the transcript or the minutes, get captioned vertical reels
+- [Loom vs OBS: which one to record your screen and webcam (2026)](https://dualrec.malkadigital.com/en/blog/loom-vs-obs/): quick link and 5-minute cap versus no limits and setup, and when the webcam needs its own file
+- [How to record a Google Meet call for free on Windows](https://dualrec.malkadigital.com/en/blog/record-google-meet-free-windows/): recording the call with system audio, microphone and webcam when Meet itself does not offer recording
 - [Blog index](https://dualrec.malkadigital.com/en/blog/) and [RSS feed](https://dualrec.malkadigital.com/en/blog/feed.xml)
 
 ## Guías (Español)
@@ -41,6 +43,8 @@ Key facts:
 - [Cómo armar videos y reels con IA: Dualrec conectado a Claude](https://dualrec.malkadigital.com/blog/editar-videos-con-claude-ia-mcp/): el conector MCP, cómo conectarlo y qué pedirle
 - [5 alternativas gratis a Loom para Windows (2026)](https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows/): OBS, ShareX, Clipchamp, ScreenPal y Dualrec comparados por límite de tiempo, cuenta y link
 - [Cómo convertir una clase grabada en reels con IA](https://dualrec.malkadigital.com/blog/convertir-clase-grabada-en-reels/): grabar con Dualrec, darle a Claude la transcripción o los minutos y obtener reels verticales con subtítulos
+- [Loom vs OBS: cuál conviene para grabar pantalla y cámara (2026)](https://dualrec.malkadigital.com/blog/loom-vs-obs/): link rápido con tope de 5 minutos contra sin límites con configuración, y cuándo conviene la cámara aparte
+- [Cómo grabar una reunión de Google Meet gratis en Windows](https://dualrec.malkadigital.com/blog/grabar-reunion-google-meet-gratis-windows/): grabar la llamada con audio del sistema, micrófono y cámara cuando Meet no ofrece grabar
 - [Índice del blog](https://dualrec.malkadigital.com/blog/) y [feed RSS](https://dualrec.malkadigital.com/blog/feed.xml)
 
 ## Optional

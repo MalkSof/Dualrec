@@ -1,0 +1,703 @@
+{
+ "data_source": "no paid tools; WebSearch fallback, 9 queries; volumes/difficulty not measured",
+ "keyword_opportunities": [
+  {
+   "keyword": "alternativa gratis a loom windows",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "high",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "impressions only (GSC, 0 clicks)",
+   "serp_features": "listicles (ClickUp, Tella, AlternativeTo) dominate",
+   "recommended_action": "Optimize existing post: add comparison table vs OBS/Cap/ShareX, 'sin limite de 5 min' H2, refresh date",
+   "target_url": "https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows"
+  },
+  {
+   "keyword": "free loom alternative windows",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "high",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "impressions only (GSC, 0 clicks)",
+   "serp_features": "AlternativeTo, Movavi, Descript, Cap, Tella",
+   "recommended_action": "Optimize existing EN post; differentiate on separate tracks + open source + no account",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/free-loom-alternative-windows"
+  },
+  {
+   "keyword": "loom alternative without account no time limit",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Add H2/FAQ to existing EN post (long-tail modifier)",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/free-loom-alternative-windows"
+  },
+  {
+   "keyword": "cap vs obs vs loom windows",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New honest comparison post with Dualrec as third option",
+   "target_url": "NEW /en/blog/dualrec-vs-cap-vs-obs"
+  },
+  {
+   "keyword": "alternativa a loom sin limite de 5 minutos",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Add as H2 on ES Loom post",
+   "target_url": "https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows"
+  },
+  {
+   "keyword": "grabar pantalla y camara por separado windows",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "vendor guides (Filmora, EaseUS, AnyMP4, Clipchamp)",
+   "recommended_action": "Keep; add OBS/Source Record contrast, screenshots, HowTo schema",
+   "target_url": "https://dualrec.malkadigital.com/blog/grabar-pantalla-y-camara-por-separado-windows"
+  },
+  {
+   "keyword": "record screen and webcam separate files windows free",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Keep EN; add HowTo steps and OBS contrast",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/record-screen-and-webcam-separately-windows"
+  },
+  {
+   "keyword": "obs grabar webcam y pantalla en archivos separados",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES post: OBS needs a plugin (Source Record) for per-source video files; Dualrec does it natively",
+   "target_url": "NEW /blog/obs-webcam-pantalla-archivos-separados"
+  },
+  {
+   "keyword": "grabar audio del sistema y microfono por separado windows",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES/EN post; tight product-native long-tail",
+   "target_url": "NEW /blog/grabar-audio-sistema-y-microfono-por-separado"
+  },
+  {
+   "keyword": "por que grabar en pistas separadas",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Keep as spoke; link to pillar",
+   "target_url": "https://dualrec.malkadigital.com/blog/por-que-grabar-en-pistas-separadas"
+  },
+  {
+   "keyword": "editar videos con claude",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "vendor posts (invideo, OpusClip, mcp-video, Zemith)",
+   "recommended_action": "Keep; add concrete prompts + demo GIF; target local-recordings angle",
+   "target_url": "https://dualrec.malkadigital.com/blog/editar-videos-con-claude-ia-mcp"
+  },
+  {
+   "keyword": "claude mcp video editing local recordings",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Add setup walkthrough and prompt library",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/edit-videos-with-claude-ai-mcp"
+  },
+  {
+   "keyword": "como conectar claude con un grabador de pantalla mcp",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES setup tutorial",
+   "target_url": "NEW /blog/conectar-claude-dualrec-mcp-paso-a-paso"
+  },
+  {
+   "keyword": "cortar silencios de un video automaticamente claude",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New post: silence cut with Claude (free, local) vs Kapwing/Clipchamp",
+   "target_url": "NEW /blog/cortar-silencios-video-con-claude"
+  },
+  {
+   "keyword": "como hacer reels desde una grabacion de pantalla",
+   "cluster": "reels",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "OpusClip/Vizard/Captions tool pages",
+   "recommended_action": "Keep; add vertical layout/captions examples",
+   "target_url": "https://dualrec.malkadigital.com/blog/reels-shorts-tiktok-desde-grabacion-de-pantalla"
+  },
+  {
+   "keyword": "convertir clase grabada en reels",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "generic AI-clipper tool pages; no niche guide found",
+   "recommended_action": "New niche pillar ES: de clase grabada a 10 reels",
+   "target_url": "NEW /blog/clase-grabada-a-reels-infoproductores"
+  },
+  {
+   "keyword": "reels para coaches a partir de clases en vivo",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES spoke: coach workflow",
+   "target_url": "NEW /blog/reels-para-coaches-desde-clases"
+  },
+  {
+   "keyword": "grabar clase online para curso con pantalla y camara",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES spoke: course recording setup",
+   "target_url": "NEW /blog/grabar-clases-de-curso-pantalla-camara"
+  },
+  {
+   "keyword": "como grabar un curso online en windows gratis",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES spoke (broader, more competitive)",
+   "target_url": "NEW /blog/como-grabar-un-curso-online-windows"
+  },
+  {
+   "keyword": "convertir nota de voz en video con subtitulos",
+   "cluster": "audio-only",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "Kapwing, FlexClip, CapCut, TurboScribe tool pages",
+   "recommended_action": "New post: audio-only mode, voice note to captioned video with Claude",
+   "target_url": "NEW /blog/nota-de-voz-a-video-con-subtitulos"
+  },
+  {
+   "keyword": "convertir audio en video para instagram reels",
+   "cluster": "audio-only",
+   "intent": "transactional",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Secondary keyword of the same post",
+   "target_url": "NEW /blog/nota-de-voz-a-video-con-subtitulos"
+  },
+  {
+   "keyword": "burbuja de camara en video vertical",
+   "cluster": "reels",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "H2 + short demo in reels post",
+   "target_url": "https://dualrec.malkadigital.com/blog/reels-shorts-tiktok-desde-grabacion-de-pantalla"
+  },
+  {
+   "keyword": "dualrec",
+   "cluster": "brand",
+   "intent": "navigational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Own brand SERP: GitHub README + landing + SoftwareApplication schema",
+   "target_url": "https://dualrec.malkadigital.com/"
+  },
+  {
+   "keyword": "open source screen recorder windows webcam separate",
+   "cluster": "open-source",
+   "intent": "commercial",
+   "est_difficulty": "high",
+   "opportunity": "low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Defer; pursue via GitHub topics and awesome-lists, not blog",
+   "target_url": "https://dualrec.malkadigital.com/en"
+  }
+ ],
+ "paa_and_questions": [
+  {
+   "question": "Hay una alternativa gratis a Loom sin limite de 5 minutos?",
+   "seed": "alternativa gratis a loom",
+   "source_type": "autocomplete_or_forum",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "answered_on_site": true,
+   "target_url": "/blog/alternativa-gratis-a-loom-windows",
+   "serp_format": "FAQ/paragraph",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Se puede grabar la webcam y la pantalla en archivos separados con OBS?",
+   "seed": "grabar pantalla y camara por separado",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "consideration",
+   "answered_on_site": false,
+   "target_url": "NEW obs post",
+   "serp_format": "how-to + comparison",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como grabo el audio del sistema y mi microfono en pistas distintas en Windows?",
+   "seed": "pistas separadas",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW audio post",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Puede Claude editar videos?",
+   "seed": "editar videos con claude",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": true,
+   "target_url": "/blog/editar-videos-con-claude-ia-mcp",
+   "serp_format": "FAQ",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como conecto Claude a un servidor MCP local en Windows?",
+   "seed": "claude mcp",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "consideration",
+   "answered_on_site": false,
+   "target_url": "NEW setup tutorial",
+   "serp_format": "step list",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como corto los silencios de un video automaticamente?",
+   "seed": "cortar silencios",
+   "source_type": "autocomplete_or_forum",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW silence post",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como convierto una clase de Zoom/Meet en reels?",
+   "seed": "clase grabada a reels",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW niche pillar",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Cuanto debe durar un reel para un curso o coaching?",
+   "seed": "reels coaches",
+   "source_type": "autocomplete_or_forum",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW coach spoke",
+   "serp_format": "short answer + table",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como hago un video a partir de una nota de voz?",
+   "seed": "nota de voz a video",
+   "source_type": "autocomplete_or_forum",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW audio post",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Is Dualrec safe / why does Windows SmartScreen warn about it?",
+   "seed": "dualrec safe",
+   "source_type": "inferred_question",
+   "intent": "navigational/trust",
+   "funnel_stage": "decision",
+   "answered_on_site": false,
+   "target_url": "NEW download-safety FAQ section",
+   "serp_format": "FAQ",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Cap vs OBS vs Loom: which is best for tutorials?",
+   "seed": "cap vs obs vs loom",
+   "source_type": "autocomplete_or_forum",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "answered_on_site": false,
+   "target_url": "NEW comparison",
+   "serp_format": "table",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "How do I make Reels from a screen recording?",
+   "seed": "vertical reels",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": true,
+   "target_url": "/en/blog/vertical-shorts-reels-tiktok-from-screen-recording",
+   "serp_format": "FAQ",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  }
+ ],
+ "competitor_comparison": {
+  "selection_method": "Organic domains repeatedly appearing in WebSearch for 'loom alternative', 'Cap vs Loom vs Tella' and 'grabar pantalla y camara por separado'",
+  "competitors": [
+   {
+    "name": "Cap (cap.so)",
+    "url": "https://cap.so/loom-alternative",
+    "notes": "Open-source, Mac+Windows, has a dedicated /loom-alternative page; cloud share links with 5-min free limit; paid desktop tier reported ~US$29/yr (vendor claim)."
+   },
+   {
+    "name": "Tella",
+    "url": "https://www.tella.com/loom-alternative",
+    "notes": "Proprietary, no free plan (7-day trial), polished demos, AI auto cut/zoom; very deep content hub incl. vs-Cap page."
+   },
+   {
+    "name": "Clipchamp",
+    "url": "https://clipchamp.com/es/screen-recorder/",
+    "notes": "Ranks in Spanish for screen+webcam queries; Microsoft domain; screen and camera editable as separate layers; has a remove-silences guide."
+   }
+  ],
+  "dimensions": [
+   {
+    "dimension": "Landing pages per intent",
+    "dualrec": "1 home + 1 Loom post",
+    "cap": "dedicated /loom-alternative + comparisons",
+    "tella": "/loom-alternative, /alternatives/cap, big blog",
+    "clipchamp": "product page + many localized guides"
+   },
+   {
+    "dimension": "Content depth",
+    "dualrec": "10 posts (5 per language), ~1.1-1.3k words",
+    "cap": "docs + llms-full.txt + blog",
+    "tella": "hundreds of posts",
+    "clipchamp": "hundreds, localized"
+   },
+   {
+    "dimension": "Proof",
+    "dualrec": "none visible (no reviews, stars, testimonials)",
+    "cap": "GitHub stars, community",
+    "tella": "customer logos, reviews",
+    "clipchamp": "Microsoft brand"
+   },
+   {
+    "dimension": "Schema",
+    "dualrec": "FAQPage, SoftwareApplication, BlogPosting, BreadcrumbList (good); VideoObject only on ES home",
+    "cap": "n/a (not checked)",
+    "tella": "n/a (not checked)",
+    "clipchamp": "n/a (not checked)"
+   },
+   {
+    "dimension": "Tools/assets",
+    "dualrec": "downloadable app + MCP connector",
+    "cap": "app + cloud sharing",
+    "tella": "app + hosting + analytics",
+    "clipchamp": "browser editor"
+   },
+   {
+    "dimension": "Pricing clarity",
+    "dualrec": "free, MIT open source (strong; surface in title/H1)",
+    "cap": "free + paid tiers",
+    "tella": "paid only",
+    "clipchamp": "free + paid"
+   }
+  ],
+  "gap_summary": "Dualrec cannot win generic 'loom alternative' on authority. Its defensible differentiators (separate synced tracks, Claude/MCP editing, audio-only, ES niche) face thin competition but lack dedicated pages."
+ },
+ "content_gaps": [
+  {
+   "topic": "Spanish course creators: recorded class to reels",
+   "gap_type": "missing niche pillar",
+   "funnel_stage": "awareness",
+   "why_it_matters": "Owner's validation niche; SERP is generic AI-clipper tool pages with no infoproductor guide; zero on-site coverage",
+   "recommended_format": "Step-by-step guide + screenshots + prompt copy",
+   "priority": "P1",
+   "effort": "medium"
+  },
+  {
+   "topic": "Claude MCP setup tutorial (Windows, step by step)",
+   "gap_type": "missing how-to",
+   "funnel_stage": "consideration",
+   "why_it_matters": "Existing post explains the concept; no setup or prompt library; unique asset for local recordings",
+   "recommended_format": "Tutorial + config snippet + 5 prompts",
+   "priority": "P1",
+   "effort": "low"
+  },
+  {
+   "topic": "Audio-only: voice note to captioned video",
+   "gap_type": "missing feature page",
+   "funnel_stage": "awareness",
+   "why_it_matters": "v0.1.5 feature with no page; competitors are generic web tools",
+   "recommended_format": "Guide + demo video",
+   "priority": "P1",
+   "effort": "low"
+  },
+  {
+   "topic": "Dualrec vs Cap vs OBS comparison",
+   "gap_type": "comparison",
+   "funnel_stage": "decision",
+   "why_it_matters": "Captures the only demand seen (loom alternative impressions) at a narrower, winnable query",
+   "recommended_format": "Comparison table + verdict by use case",
+   "priority": "P1",
+   "effort": "medium"
+  },
+  {
+   "topic": "Trust: download safety, unsigned build/SmartScreen, repo link, privacy",
+   "gap_type": "trust/E-E-A-T",
+   "funnel_stage": "decision",
+   "why_it_matters": "New unsigned Windows app; no visible proof on pages",
+   "recommended_format": "FAQ section + GitHub link + changelog",
+   "priority": "P1",
+   "effort": "low"
+  },
+  {
+   "topic": "OBS: record webcam and screen as separate files",
+   "gap_type": "missing how-to",
+   "funnel_stage": "consideration",
+   "why_it_matters": "OBS users hit the pain point Dualrec solves",
+   "recommended_format": "How-to with HowTo schema",
+   "priority": "P2",
+   "effort": "medium"
+  },
+  {
+   "topic": "Cut silences automatically with Claude",
+   "gap_type": "missing how-to",
+   "funnel_stage": "awareness",
+   "why_it_matters": "Feature-led query; competitors are paid web editors",
+   "recommended_format": "Tutorial + before/after video",
+   "priority": "P2",
+   "effort": "low"
+  },
+  {
+   "topic": "Spanish parity for comparison posts",
+   "gap_type": "localization",
+   "funnel_stage": "decision",
+   "why_it_matters": "Spanish SERPs are weaker and vendor-written",
+   "recommended_format": "Localized (not literal) translation",
+   "priority": "P2",
+   "effort": "low"
+  },
+  {
+   "topic": "Use-case landing for infoproductores",
+   "gap_type": "use-case landing",
+   "funnel_stage": "consideration",
+   "why_it_matters": "Home title/H1 targets the feature phrase, not the niche",
+   "recommended_format": "Short landing page /para/infoproductores",
+   "priority": "P2",
+   "effort": "medium"
+  },
+  {
+   "topic": "Short demo videos",
+   "gap_type": "asset",
+   "funnel_stage": "awareness",
+   "why_it_matters": "VideoObject only on ES home; video can win carousels in low-competition queries",
+   "recommended_format": "60-90s demos with VideoObject",
+   "priority": "P3",
+   "effort": "medium"
+  }
+ ],
+ "hub_spoke": {
+  "applicable": true,
+  "note": "Blog has 5 posts per language; start with 2 clusters.",
+  "clusters": [
+   {
+    "name": "Cluster A: Grabar clases y cursos a reels (niche, ES first)",
+    "pillar": {
+     "keyword": "convertir clase grabada en reels",
+     "url": "NEW /blog/clase-grabada-a-reels-infoproductores",
+     "template": "how-to pillar"
+    },
+    "spokes": [
+     {
+      "keyword": "grabar clase online con pantalla y camara",
+      "url": "NEW"
+     },
+     {
+      "keyword": "reels para coaches desde clases",
+      "url": "NEW"
+     },
+     {
+      "keyword": "como hacer reels desde una grabacion de pantalla",
+      "url": "/blog/reels-shorts-tiktok-desde-grabacion-de-pantalla (existing)"
+     },
+     {
+      "keyword": "editar videos con claude",
+      "url": "/blog/editar-videos-con-claude-ia-mcp (existing)"
+     },
+     {
+      "keyword": "nota de voz a video con subtitulos",
+      "url": "NEW"
+     }
+    ]
+   },
+   {
+    "name": "Cluster B: Grabador gratis / alternativa a Loom (EN first, ES parity)",
+    "pillar": {
+     "keyword": "free loom alternative windows",
+     "url": "/en/blog/free-loom-alternative-windows (existing, expand)",
+     "template": "comparison pillar"
+    },
+    "spokes": [
+     {
+      "keyword": "record screen and webcam separately windows",
+      "url": "existing"
+     },
+     {
+      "keyword": "why record separate tracks",
+      "url": "existing"
+     },
+     {
+      "keyword": "dualrec vs cap vs obs",
+      "url": "NEW"
+     },
+     {
+      "keyword": "OBS separate webcam/screen files",
+      "url": "NEW"
+     }
+    ]
+   }
+  ],
+  "links": "Each spoke links to its pillar and back; spokes in a cluster cross-link (min 3 incoming each); Claude/MCP post linked from both pillars; home links to both pillars; mirror per language with hreflang (verify present).",
+  "cannibalization": "Home and /blog/grabar-pantalla-y-camara-por-separado-windows share the 'pantalla camara por separado' title/H1 phrase (discovery flagged 3 pages). Differentiate: home = product and 'gratis para Windows'; post = how-to. 'claude dualrec' overlap is only the ES/EN translation pair (fine with hreflang)."
+ },
+ "category_score": {
+  "score": 48,
+  "score_basis": "Solid technical base (FAQ/BlogPosting schema, no orphans, 14/14 sitemap URLs crawled, bilingual) but only 10 posts, niche not reflected in titles, no proof signals, one demand signal (loom alternative, 0 clicks)."
+ },
+ "notes": [
+  "est_difficulty is qualitative from SERP composition, not a measured score."
+ ]
+}

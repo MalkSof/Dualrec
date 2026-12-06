@@ -1,0 +1,5 @@
+{"category":"Performance","score":68,"measured":"lab-only","tool":"Lighthouse 13.5.0 mobile local","lighthouse_perf":{"/":58,"/en/blog/free-loom-alternative-windows/":70},
+"cwv":{"LCP":"not measured (likely hero PNG)","INP":"not measured (low risk, minimal JS)","CLS":"not measured (low risk; langbar may shift for non-es visitors)"},
+"field_data":"unavailable (no CrUX/PSI key)",
+"issues":[{"p":"high","t":"Homepage Lighthouse mobile 58; get full JSON to isolate cause"},{"p":"high","t":"PNG screenshots (144-146 KB) -> WebP/AVIF + preload hero"},{"p":"medium","t":"Render-blocking site.css 19 KB: inline critical CSS"},{"p":"medium","t":"MP4 reels 8.5-8.7 MB each: re-encode to <3 MB (preload=none already avoids load cost)"},{"p":"low","t":"langbar CLS risk for non-es browsers"},{"p":"info","t":"Cache-Control max-age=600 (GitHub Pages)"}],
+"good":["width/height on images","video preload=none with poster","no web fonts","lazy-loaded below-fold images","tiny JS"]}

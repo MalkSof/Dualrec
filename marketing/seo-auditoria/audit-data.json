@@ -1,0 +1,698 @@
+{
+ "meta": {
+  "domain": "dualrec.malkadigital.com",
+  "url": "https://dualrec.malkadigital.com/",
+  "date": "2026-12-03",
+  "business_type": "software (free desktop app) + publisher blog",
+  "pages_crawled": 14,
+  "unavailable": [
+   "google_api (no PSI/CrUX/GSC credentials)",
+   "moz",
+   "bing_webmaster",
+   "live_paa",
+   "serp_positions"
+  ],
+  "keyword_volume_source": "none (WebSearch fallback, qualitative)"
+ },
+ "summary": {
+  "health_score": 74,
+  "verdict": "Base tecnica solida; el problema es de distribucion y autoridad, no tecnico."
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "weight": 0.22,
+   "score": 84,
+   "findings": [
+    {
+     "title": "HTTP no redirige a HTTPS",
+     "severity": "High",
+     "evidence": "curl -I http://dualrec.malkadigital.com/ -> 200; Pages https_enforced=false (verificado)",
+     "fix": "GitHub Settings > Pages > Enforce HTTPS"
+    },
+    {
+     "title": "Title de la home de 73 caracteres",
+     "severity": "Medium",
+     "evidence": "index.html:6",
+     "fix": "Acortar a <=60"
+    },
+    {
+     "title": "Meta description de la home de 202 caracteres",
+     "severity": "Medium",
+     "evidence": "index.html:7",
+     "fix": "Recortar a ~155 (ES y EN via build_en.py)"
+    },
+    {
+     "title": "Sin cabeceras de seguridad",
+     "severity": "Low",
+     "evidence": "GitHub Pages no permite configurarlas",
+     "fix": "Aceptar; HSTS llega con Enforce HTTPS"
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "weight": 0.23,
+   "score": 74,
+   "findings": [
+    {
+     "title": "Autor solo como organizacion",
+     "severity": "Medium",
+     "evidence": "Sin byline, bio ni Person schema",
+     "fix": "Agregar autor con nombre, bio y sameAs"
+    },
+    {
+     "title": "Poca evidencia de primera mano",
+     "severity": "Medium",
+     "evidence": "Notas sin capturas ni resultados medidos",
+     "fix": "Capturas reales, un reel hecho con Claude, numeros medidos"
+    },
+    {
+     "title": "8 de 10 notas sin fecha de actualizacion",
+     "severity": "Low",
+     "evidence": "solo alternativa-loom tiene updated",
+     "fix": "Agregar updated al revisar"
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "weight": 0.2,
+   "score": 68,
+   "findings": [
+    {
+     "title": "Nota de Loom con tipo de pagina distinto al de la SERP",
+     "severity": "High",
+     "evidence": "SERP de 'free loom alternative' ~85% listados de varias herramientas (sxo)",
+     "fix": "Convertirla en listado honesto de 5 alternativas gratis con Dualrec destacado"
+    },
+    {
+     "title": "Titulos de mas de 60 caracteres",
+     "severity": "Medium",
+     "evidence": "Loom ES 86 caracteres",
+     "fix": "Ver fixes/04-titles-and-descriptions.csv"
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "weight": 0.1,
+   "score": 82,
+   "findings": [
+    {
+     "title": "Falta Organization/WebSite con @id y sameAs",
+     "severity": "Low",
+     "evidence": "schema.md",
+     "fix": "fixes/01-organization-website-schema.jsonld"
+    },
+    {
+     "title": "FAQPage presente sin rich result desde 2026-05-07",
+     "severity": "Info",
+     "evidence": "Retiro de FAQ rich results",
+     "fix": "Ninguna accion"
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "weight": 0.1,
+   "score": 68,
+   "findings": [
+    {
+     "title": "Solo medicion de laboratorio, en una maquina con poca RAM",
+     "severity": "Info",
+     "evidence": "Sin clave PSI/CrUX; Lighthouse mobile home 58, post 70",
+     "fix": "Medir con PageSpeed Insights web"
+    },
+    {
+     "title": "Imagenes PNG y reels de 8,7 MB",
+     "severity": "Medium",
+     "evidence": "assets/app.png 144 KB; 3 MP4 de ~8,6 MB (preload=none)",
+     "fix": "WebP para PNG; reels a <3 MB"
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "weight": 0.1,
+   "score": 68,
+   "findings": [
+    {
+     "title": "Dualrec no aparece en 0 de 6 busquedas de prueba; colision de nombre",
+     "severity": "High",
+     "evidence": "DualRec paper, JVC Dual Rec, Bosch",
+     "fix": "Directorios MCP, AlternativeTo, sameAs, desambiguar 'Dualrec screen recorder'"
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "weight": 0.05,
+   "score": 70,
+   "findings": [
+    {
+     "title": "2 imagenes por pagina sin alt",
+     "severity": "Low",
+     "evidence": "content.md",
+     "fix": "Agregar alt descriptivo o alt='' si son decorativas"
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": [
+  {
+   "keyword": "alternativa gratis a loom windows",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "high",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "impressions only (GSC, 0 clicks)",
+   "serp_features": "listicles (ClickUp, Tella, AlternativeTo) dominate",
+   "recommended_action": "Optimize existing post: add comparison table vs OBS/Cap/ShareX, 'sin limite de 5 min' H2, refresh date",
+   "target_url": "https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "free loom alternative windows",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "high",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "impressions only (GSC, 0 clicks)",
+   "serp_features": "AlternativeTo, Movavi, Descript, Cap, Tella",
+   "recommended_action": "Optimize existing EN post; differentiate on separate tracks + open source + no account",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/free-loom-alternative-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "loom alternative without account no time limit",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Add H2/FAQ to existing EN post (long-tail modifier)",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/free-loom-alternative-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "cap vs obs vs loom windows",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New honest comparison post with Dualrec as third option",
+   "target_url": "NEW /en/blog/dualrec-vs-cap-vs-obs",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "alternativa a loom sin limite de 5 minutos",
+   "cluster": "loom-alternativa",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Add as H2 on ES Loom post",
+   "target_url": "https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "grabar pantalla y camara por separado windows",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "vendor guides (Filmora, EaseUS, AnyMP4, Clipchamp)",
+   "recommended_action": "Keep; add OBS/Source Record contrast, screenshots, HowTo schema",
+   "target_url": "https://dualrec.malkadigital.com/blog/grabar-pantalla-y-camara-por-separado-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "record screen and webcam separate files windows free",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Keep EN; add HowTo steps and OBS contrast",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/record-screen-and-webcam-separately-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "obs grabar webcam y pantalla en archivos separados",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES post: OBS needs a plugin (Source Record) for per-source video files; Dualrec does it natively",
+   "target_url": "NEW /blog/obs-webcam-pantalla-archivos-separados",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "grabar audio del sistema y microfono por separado windows",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES/EN post; tight product-native long-tail",
+   "target_url": "NEW /blog/grabar-audio-sistema-y-microfono-por-separado",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "por que grabar en pistas separadas",
+   "cluster": "separate-tracks",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Keep as spoke; link to pillar",
+   "target_url": "https://dualrec.malkadigital.com/blog/por-que-grabar-en-pistas-separadas",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "editar videos con claude",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "vendor posts (invideo, OpusClip, mcp-video, Zemith)",
+   "recommended_action": "Keep; add concrete prompts + demo GIF; target local-recordings angle",
+   "target_url": "https://dualrec.malkadigital.com/blog/editar-videos-con-claude-ia-mcp",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "claude mcp video editing local recordings",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Add setup walkthrough and prompt library",
+   "target_url": "https://dualrec.malkadigital.com/en/blog/edit-videos-with-claude-ai-mcp",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "como conectar claude con un grabador de pantalla mcp",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES setup tutorial",
+   "target_url": "NEW /blog/conectar-claude-dualrec-mcp-paso-a-paso",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "cortar silencios de un video automaticamente claude",
+   "cluster": "claude-mcp",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New post: silence cut with Claude (free, local) vs Kapwing/Clipchamp",
+   "target_url": "NEW /blog/cortar-silencios-video-con-claude",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "como hacer reels desde una grabacion de pantalla",
+   "cluster": "reels",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "OpusClip/Vizard/Captions tool pages",
+   "recommended_action": "Keep; add vertical layout/captions examples",
+   "target_url": "https://dualrec.malkadigital.com/blog/reels-shorts-tiktok-desde-grabacion-de-pantalla",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "convertir clase grabada en reels",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "generic AI-clipper tool pages; no niche guide found",
+   "recommended_action": "New niche pillar ES: de clase grabada a 10 reels",
+   "target_url": "NEW /blog/clase-grabada-a-reels-infoproductores",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "reels para coaches a partir de clases en vivo",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES spoke: coach workflow",
+   "target_url": "NEW /blog/reels-para-coaches-desde-clases",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "grabar clase online para curso con pantalla y camara",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES spoke: course recording setup",
+   "target_url": "NEW /blog/grabar-clases-de-curso-pantalla-camara",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "como grabar un curso online en windows gratis",
+   "cluster": "infoproductores",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "New ES spoke (broader, more competitive)",
+   "target_url": "NEW /blog/como-grabar-un-curso-online-windows",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "convertir nota de voz en video con subtitulos",
+   "cluster": "audio-only",
+   "intent": "informational",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "Kapwing, FlexClip, CapCut, TurboScribe tool pages",
+   "recommended_action": "New post: audio-only mode, voice note to captioned video with Claude",
+   "target_url": "NEW /blog/nota-de-voz-a-video-con-subtitulos",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "convertir audio en video para instagram reels",
+   "cluster": "audio-only",
+   "intent": "transactional",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Secondary keyword of the same post",
+   "target_url": "NEW /blog/nota-de-voz-a-video-con-subtitulos",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "burbuja de camara en video vertical",
+   "cluster": "reels",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "H2 + short demo in reels post",
+   "target_url": "https://dualrec.malkadigital.com/blog/reels-shorts-tiktok-desde-grabacion-de-pantalla",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "dualrec",
+   "cluster": "brand",
+   "intent": "navigational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Own brand SERP: GitHub README + landing + SoftwareApplication schema",
+   "target_url": "https://dualrec.malkadigital.com/",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  },
+  {
+   "keyword": "open source screen recorder windows webcam separate",
+   "cluster": "open-source",
+   "intent": "commercial",
+   "est_difficulty": "high",
+   "opportunity": "low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "none",
+   "serp_features": "not observed (WebSearch)",
+   "recommended_action": "Defer; pursue via GitHub topics and awesome-lists, not blog",
+   "target_url": "https://dualrec.malkadigital.com/en",
+   "data_source": "WebSearch SERP composition (qualitative, no volume)"
+  }
+ ],
+ "paa_and_questions": [
+  {
+   "question": "Hay una alternativa gratis a Loom sin limite de 5 minutos?",
+   "seed": "alternativa gratis a loom",
+   "source_type": "autocomplete_or_forum",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "answered_on_site": true,
+   "target_url": "/blog/alternativa-gratis-a-loom-windows",
+   "serp_format": "FAQ/paragraph",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Se puede grabar la webcam y la pantalla en archivos separados con OBS?",
+   "seed": "grabar pantalla y camara por separado",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "consideration",
+   "answered_on_site": false,
+   "target_url": "NEW obs post",
+   "serp_format": "how-to + comparison",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como grabo el audio del sistema y mi microfono en pistas distintas en Windows?",
+   "seed": "pistas separadas",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW audio post",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Puede Claude editar videos?",
+   "seed": "editar videos con claude",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": true,
+   "target_url": "/blog/editar-videos-con-claude-ia-mcp",
+   "serp_format": "FAQ",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como conecto Claude a un servidor MCP local en Windows?",
+   "seed": "claude mcp",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "consideration",
+   "answered_on_site": false,
+   "target_url": "NEW setup tutorial",
+   "serp_format": "step list",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como corto los silencios de un video automaticamente?",
+   "seed": "cortar silencios",
+   "source_type": "autocomplete_or_forum",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW silence post",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como convierto una clase de Zoom/Meet en reels?",
+   "seed": "clase grabada a reels",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW niche pillar",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Cuanto debe durar un reel para un curso o coaching?",
+   "seed": "reels coaches",
+   "source_type": "autocomplete_or_forum",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW coach spoke",
+   "serp_format": "short answer + table",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Como hago un video a partir de una nota de voz?",
+   "seed": "nota de voz a video",
+   "source_type": "autocomplete_or_forum",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": false,
+   "target_url": "NEW audio post",
+   "serp_format": "how-to",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Is Dualrec safe / why does Windows SmartScreen warn about it?",
+   "seed": "dualrec safe",
+   "source_type": "inferred_question",
+   "intent": "navigational/trust",
+   "funnel_stage": "decision",
+   "answered_on_site": false,
+   "target_url": "NEW download-safety FAQ section",
+   "serp_format": "FAQ",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "Cap vs OBS vs Loom: which is best for tutorials?",
+   "seed": "cap vs obs vs loom",
+   "source_type": "autocomplete_or_forum",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "answered_on_site": false,
+   "target_url": "NEW comparison",
+   "serp_format": "table",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  },
+  {
+   "question": "How do I make Reels from a screen recording?",
+   "seed": "vertical reels",
+   "source_type": "inferred_question",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "answered_on_site": true,
+   "target_url": "/en/blog/vertical-shorts-reels-tiktok-from-screen-recording",
+   "serp_format": "FAQ",
+   "data_source": "question-mining fallback (WebSearch hides live Google PAA; autocomplete disabled; discovery 'questions' were templated n-gram questions and were discarded as low quality)"
+  }
+ ],
+ "assistant_visibility": {
+  "method": "Search & Entity Grounding Check (WebSearch Proxy), 6 queries, point-in-time",
+  "measurement_tool": "websearch_proxy",
+  "appeared": 0,
+  "queries": 6,
+  "recheck_date": "2027-01-02"
+ },
+ "backlinks": {
+  "score": null,
+  "note": "INSUFFICIENT DATA (Common Crawl tier 0; dominio no presente en CC)"
+ },
+ "verified_by_orchestrator": [
+  "HTTPS no forzado: confirmado",
+  "GitHub latest release = v0.1.5 (contradice geo.md)",
+  "GoatCounter 'duelrec' es la cuenta real (no es typo)",
+  "El post de Loom si tiene BlogPosting/FAQPage/BreadcrumbList generados por plantilla (contradice sxo.md)"
+ ],
+ "limitations": [
+  "Sin datos de volumen de busqueda",
+  "Performance solo laboratorio en maquina con poca memoria",
+  "Backlinks sin datos de dominios de referencia"
+ ],
+ "fix_kit": [
+  {
+   "file": "fixes/01-organization-website-schema.jsonld",
+   "title": "Organization + WebSite JSON-LD",
+   "ready_to_paste": true,
+   "has_placeholders": false
+  },
+  {
+   "file": "fixes/04-titles-and-descriptions.csv",
+   "title": "Titulos y descripciones recortados",
+   "ready_to_paste": true,
+   "has_placeholders": false
+  }
+ ],
+ "to_confirm": [
+  "logo y sameAs de la Organization (perfiles reales de Malka Digital)",
+  "nombre y bio del autor"
+ ]
+}

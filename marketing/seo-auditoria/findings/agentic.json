@@ -1,0 +1,5 @@
+{"category":"AI Search Readiness","lighthouse_agentic":"unavailable (PSI 429)","agent_ux_score":100,"findings":[
+{"title":"llms.txt link notes missing colon (lines 33, 42)","severity":"low","description":"Text after link without ':' is not parsed as notes.","recommendation":"Use '- [Title](url): notes'."},
+{"title":"No Content-Signal in robots.txt","severity":"info","description":"Draft preference, optional.","recommendation":"Optionally add Content-Signal to the * group."},
+{"title":"Form wait-form not WebMCP annotated","severity":"info","description":"WebMCP is a W3C CG draft; opportunity only.","recommendation":"Optional toolname/tooldescription."},
+{"title":"No Markdown delivery","severity":"info","description":"Opportunity, not a defect.","recommendation":"Optional .md siblings or rel=alternate."}]}

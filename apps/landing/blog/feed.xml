@@ -5,8 +5,22 @@
     <link>https://dualrec.malkadigital.com/blog/</link>
     <description>Guías y consejos para grabar la pantalla y la cámara en Windows, editar con pistas separadas y sacar videos horizontales y verticales de una misma grabación.</description>
     <language>es-AR</language>
-    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://dualrec.malkadigital.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cómo grabar una reunión de Google Meet gratis en Windows</title>
+      <link>https://dualrec.malkadigital.com/blog/grabar-reunion-google-meet-gratis-windows/</link>
+      <guid isPermaLink="true">https://dualrec.malkadigital.com/blog/grabar-reunion-google-meet-gratis-windows/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Meet solo graba en algunos planes pagos y, en general, solo si sos el organizador. Cómo grabar la reunión con audio y cámara desde tu computadora, gratis y sin cuenta.</description>
+    </item>
+    <item>
+      <title>Loom vs OBS: cuál conviene para grabar pantalla y cámara (2026)</title>
+      <link>https://dualrec.malkadigital.com/blog/loom-vs-obs/</link>
+      <guid isPermaLink="true">https://dualrec.malkadigital.com/blog/loom-vs-obs/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Loom es rápido y te da un link, pero corta a los 5 minutos en el plan gratis. OBS no tiene límites, pero hay que configurarlo. Cuándo conviene cada uno y qué hacer si querés la cámara aparte.</description>
+    </item>
     <item>
       <title>Cómo convertir una clase grabada en reels con IA</title>
       <link>https://dualrec.malkadigital.com/blog/convertir-clase-grabada-en-reels/</link>

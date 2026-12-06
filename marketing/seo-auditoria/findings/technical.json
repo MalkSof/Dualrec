@@ -1,0 +1,8 @@
+{"category":"Technical SEO","score":84,"findings":[
+{"id":"http-no-https-redirect","severity":"High","fix":"Enable Enforce HTTPS in GitHub Pages settings"},
+{"id":"home-title-too-long","severity":"Medium","evidence":"73 chars","file":"apps/landing/index.html:6"},
+{"id":"home-meta-description-too-long","severity":"Medium","evidence":"202 chars","file":"apps/landing/index.html:7"},
+{"id":"security-headers-missing","severity":"Low"},
+{"id":"www-not-resolving","severity":"Low"},
+{"id":"goatcounter-host-typo-check","severity":"Low","file":"build_blog.py:370"},
+{"id":"no-slash-internal-links","severity":"Low"}]}

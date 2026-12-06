@@ -1,0 +1,5 @@
+{"sxo_gap_score":38,"mismatch":{"severity":"HIGH","serp_dominant":"listicle/roundup (~85%)","target":"single-vendor comparison blog post; home = product page"},
+"queries":["loom alternative","free loom alternative","loom alternatives free","free alternative to loom","browser based loom alternative","alternativa gratis a loom"],
+"scores":{"page_type":5,"content_depth":8,"ux":7,"schema":4,"media":3,"authority":5,"freshness":6},
+"question_signals":{"source":"Question-mining fallback (live Google PAA box hidden in WebSearch)","questions":["Is there a free alternative to Loom with no time limit?","What is the best free Loom alternative?","Is OBS a good Loom alternative?","Which Loom alternatives need no account?","Loom free plan limits?"]},
+"top_actions":["Restructure as 5-tool roundup with Dualrec as honest pick","Add Article+FAQPage+SoftwareApplication schema","Add screenshots and download CTA above fold","Submit to alternativeto/openalternative/peerpush","Deprioritize 'browser based' query"]}

@@ -26,3 +26,6 @@ __pycache__/
 *.db
 .dev-token
 .pytest_cache/
+
+# Clave del service account de Search Console (seo-loop)
+/marketing/seo-loop/.gsc-service-account.json
