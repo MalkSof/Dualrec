@@ -33,13 +33,14 @@ What Claude can do through the connector:
 - List my recordings and see which tracks each one has
 - Detect where I speak and where the silences are
 - Pull still frames of the screen and the camera to see what is being shown
+- Transcribe the recording locally (whisper.cpp) and read what I said
 - Export a finished MP4: horizontal 1920x1080, vertical 1080x1920 or square, with the camera in a bubble, stacked or side by side, screen zoom, silences removed, a title and burned-in captions
 
 So I can type "make a vertical Reel from the part where I show the dashboard, screen on top, camera below, cut the silences" and get the file.
 
-Everything runs locally with FFmpeg. The video files are not uploaded; Claude only receives the recording details and the still frames it asks for.
+Everything runs locally with FFmpeg. The video files are not uploaded; Claude only receives the recording details, the transcript text and the still frames it asks for.
 
-Honest limitations: Windows only for now, and Claude can't hear the audio, so captions come from text you give it (transcription is on the roadmap).
+Honest limitations: Windows only for now, it only works with recordings made in Dualrec, and the transcript can mishear names, so check the captions.
 
 It's free and open source (MIT), no account, no watermark. It connects to Claude Desktop with one button, or to Claude Code with one command.
 
@@ -65,7 +66,7 @@ Dualrec: a local MCP server (Rust, stdio) that turns screen recordings into edit
 I added an MCP server to my screen recorder and wanted to share how it's built, in case it's useful to others doing media tools.
 
 - Written by hand in Rust: newline-delimited JSON-RPC 2.0 over stdio, no SDK. It's the same binary as the desktop app, started with `dualrec.exe --mcp [folder]`.
-- Five tools: list_recordings, get_recording (adds speech segments from FFmpeg's silencedetect), get_frames (returns up to 6 JPEGs as image content so the model can see the screen and the camera), render and render_status.
+- Seven tools: list_recordings, get_recording (adds speech segments from FFmpeg's silencedetect), get_frames (returns up to 6 JPEGs as image content so the model can see the screen and the camera), transcribe (local, whisper.cpp), get_transcript, render and render_status.
 - render builds an FFmpeg filter graph: cuts, camera bubble with an alpha mask, stacked or side-by-side layouts, screen zoom, ASS subtitles for the title and captions, loudnorm. It waits up to 40 s and then returns a job id to poll, so long exports don't hit client timeouts.
 - The recorder saves screen, camera, mic and system audio as separate synced files, which is what makes the editing tractable for a model.
 
@@ -133,7 +134,7 @@ Qué hace:
 
 Está hecho en Rust con Tauri. Es gratis, sin cuenta, sin marca de agua y de código abierto (licencia MIT).
 
-Lo que le falta: solo Windows por ahora, no genera link para compartir y Claude no escucha el audio (los subtítulos salen de un texto que le pasás).
+Lo que le falta: solo Windows por ahora, no genera link para compartir y la transcripción puede confundir nombres, así que conviene revisar los subtítulos.
 
 Página: https://dualrec.malkadigital.com/
 Código: https://github.com/MalkSof/Dualrec
@@ -162,7 +163,9 @@ Dualrec is a small Rust/Tauri app for Windows that records the screen, the webca
 
 It also includes an MCP server (hand-written JSON-RPC over stdio, same binary) so an assistant like Claude can list recordings, find the speech segments, look at frames and render a finished video with FFmpeg: layouts, cuts, zoom, captions.
 
-Limitations: Windows only, no transcription, no share links.
+It can also transcribe locally with whisper.cpp, so the assistant knows what was said.
+
+Limitations: Windows only, no speaker labels, no share links.
 
 I'd appreciate feedback on the sync approach and on the MCP tool design.
 ```

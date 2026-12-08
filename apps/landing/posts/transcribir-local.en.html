@@ -1,0 +1,67 @@
+<!--
+slug: transcribe-recording-free-offline-windows
+title: How to transcribe a recording for free on Windows
+description: Turn the speech in your classes and tutorials into text with Dualrec. You get a transcript and SRT captions, free, with no account and no audio upload.
+date: 2026-12-08
+-->
+<p>Transcribing by hand is slow: you listen, pause, type and rewind. Many services will do it for you, but they often ask you to upload the audio, create an account or pay after a certain number of minutes.</p>
+<p>Starting with version 0.1.6, <strong>Dualrec</strong> transcribes what you record on your own computer. We make Dualrec: it is a free recorder for Windows. This guide shows how to use it, what each file is for, and when another tool is a better fit.</p>
+
+<h2>What you get</h2>
+<p>When it finishes, these files appear in the recording's folder:</p>
+<ul>
+  <li><code>transcript.txt</code>: the text of what you said, to read, search or copy.</li>
+  <li><code>transcript.srt</code>: the captions with their timings. YouTube and most video editors accept this format.</li>
+  <li><code>transcript.json</code>: the same data for programs. The Claude connector uses it, and you do not need to open it.</li>
+</ul>
+
+<h2>How to transcribe, step by step</h2>
+<ol>
+  <li><strong>Install Dualrec.</strong> <a href="{{download}}">Download the installer</a> for Windows 10 or 11. If you already had it, install the new version on top. Windows may show a warning because the installer is not signed yet.</li>
+  <li><strong>Record.</strong> Choose your microphone and press <strong>Record</strong>, or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>. You can record the screen and the camera, or use <strong>Audio only</strong> mode if you just need your voice.</li>
+  <li><strong>Stop and click Transcribe.</strong> The button appears when you finish, and also on each of your recent recordings.</li>
+  <li><strong>Wait for it to finish.</strong> The first time, it downloads the speech model, which is 190 MB. A bar shows the progress and you can cancel at any time.</li>
+  <li><strong>Open the folder.</strong> The text and the captions are there.</li>
+</ol>
+<p>The language is detected automatically. How long it takes depends on the length of the recording and on your processor.</p>
+
+<h2>Is the audio uploaded anywhere?</h2>
+<p>No. Dualrec uses <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a>, an open-source program that runs OpenAI's Whisper speech model on your computer. You need the internet only once, to download that model. After that you can transcribe offline.</p>
+<p>That helps if you record classes with students, work meetings or material you have not published yet. If other people speak in the recording, let them know before you record.</p>
+
+<h2>How to use the captions</h2>
+<ul>
+  <li><strong>On YouTube:</strong> upload <code>transcript.srt</code> in the video's subtitles section, using the option for a file with timing.</li>
+  <li><strong>In your editor:</strong> import the SRT and place it at the start of the timeline, along with the Dualrec videos. All the tracks start at the same instant, so the timings match. If you cut the video later, cut the captions too.</li>
+  <li><strong>As text:</strong> use <code>transcript.txt</code> for a class summary, notes for your students or the video description.</li>
+</ul>
+
+<h2>From transcript to Reel, with Claude</h2>
+<p>If you use Claude, you can connect it to Dualrec and ask it to edit. Claude does not hear the audio, but it can read the transcript, so it knows what you said and at which second. For example:</p>
+<blockquote><p>With Dualrec, transcribe my latest recording, pick the best moment and make a 40-second vertical Reel with captions and no silences.</p></blockquote>
+<p>The video is built on your computer. Claude receives the transcript text and the still images it asks for to see what is on screen, not the audio or video files. The steps to connect it are in <a href="{{post:editar-con-claude}}">how to make videos with Claude</a>, and there is a full example in <a href="{{post:clase-a-reels}}">how to turn a class into reels</a>.</p>
+
+<h2>How to get a more accurate transcript</h2>
+<ul>
+  <li><strong>Move the microphone closer.</strong> This helps the most. A distant voice with echo leads to mistakes.</li>
+  <li><strong>Avoid background music</strong> while you speak. You can add it when editing.</li>
+  <li><strong>Check names, brands and numbers.</strong> They are what gets misheard most, here and in any automatic transcript.</li>
+  <li><strong>Read it all before you publish.</strong> Fixing a few words takes far less time than typing from scratch.</li>
+</ul>
+
+<h2>When another tool is a better fit</h2>
+<ul>
+  <li><strong>You already recorded the video with another program.</strong> For now, Dualrec only transcribes what you recorded with Dualrec. If the video is going on YouTube, you can use its automatic captions.</li>
+  <li><strong>You need to know who is speaking.</strong> Dualrec does not split the text by speaker.</li>
+  <li><strong>You use a Mac, or a very old computer.</strong> Dualrec runs on Windows, and transcription needs a processor with AVX2, which almost all of those from the last decade have.</li>
+</ul>
+
+<!-- faq -->
+<h3>Is it really free?</h3>
+<p>Yes. Transcription is included in Dualrec, with no account and no charge per minute. Claude is separate, and you only need it if you want the AI to edit the video.</p>
+<h3>Does it transcribe what other people say in a meeting?</h3>
+<p>The Transcribe button uses your microphone. If you also recorded the system audio, where the other voices are, you can ask Claude to transcribe both tracks. If the recording has no microphone track, the button uses the system audio.</p>
+<h3>Does it work offline?</h3>
+<p>Yes, after the first time. Dualrec downloads the speech model once and keeps it on your computer.</p>
+<h3>Can I transcribe an MP3 or a video I already have?</h3>
+<p>Not yet. Dualrec transcribes recordings made with the app.</p>

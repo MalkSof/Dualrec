@@ -12,7 +12,8 @@ Key facts:
 - The app interface is available in English and Spanish (English since 0.1.3; it follows the Windows language and can be switched in Settings). The website is available in Spanish and English.
 - The installer is about 30 MB and is not code-signed yet: Windows SmartScreen may ask the user to choose "More info" and then "Run anyway".
 - Files can be edited afterwards in any video editor (DaVinci Resolve, Premiere, CapCut, etc.).
-- AI editing (since 0.1.2): Dualrec includes a local MCP server for Claude (`dualrec.exe --mcp`, connected with one button from the app). Its tools list recordings, detect speech and silences, return still frames of screen and camera, and export finished MP4s on the user's computer: horizontal 1920x1080, vertical 1080x1920 or square, with picture-in-picture, stacked or side-by-side layouts, screen zoom, silence removal, a title and burned-in captions. It does not transcribe audio yet.
+- AI editing (since 0.1.2): Dualrec includes a local MCP server for Claude (`dualrec.exe --mcp`, connected with one button from the app). Its tools list recordings, detect speech and silences, return still frames of screen and camera, and export finished MP4s on the user's computer: horizontal 1920x1080, vertical 1080x1920 or square, with picture-in-picture, stacked or side-by-side layouts, screen zoom, silence removal, a title and burned-in captions. Since 0.1.6 it can also transcribe a recording and read the transcript to choose moments and add captions.
+- Transcription (since 0.1.6): a Transcribe button turns speech into `transcript.txt` and `transcript.srt` on the user's computer with whisper.cpp. The audio is not uploaded. The 190 MB speech model is downloaded once. It needs a CPU with AVX2, works only with recordings made with Dualrec and does not label speakers.
 - Made by Malka Digital, a custom software studio.
 
 ## Main pages
@@ -30,9 +31,10 @@ Key facts:
 - [How to make vertical Shorts, Reels and TikToks from a screen recording](https://dualrec.malkadigital.com/en/blog/vertical-shorts-reels-tiktok-from-screen-recording/): building 9:16 videos from separate screen and camera files
 - [Make videos and Reels with AI: Dualrec connected to Claude](https://dualrec.malkadigital.com/en/blog/edit-videos-with-claude-ai-mcp/): the MCP connector, how to connect it and what to ask for
 - [5 free Loom alternatives for Windows (2026)](https://dualrec.malkadigital.com/en/blog/free-loom-alternative-windows/): OBS, ShareX, Clipchamp, ScreenPal and Dualrec compared by time limit, account and share link
-- [How to turn a recorded class into reels with AI](https://dualrec.malkadigital.com/en/blog/turn-recorded-class-into-reels/): record with Dualrec, give Claude the transcript or the minutes, get captioned vertical reels
+- [How to turn a recorded class into reels with AI](https://dualrec.malkadigital.com/en/blog/turn-recorded-class-into-reels/): record with Dualrec, transcribe it, let Claude pick the moments, get captioned vertical reels
 - [Loom vs OBS: which one to record your screen and webcam (2026)](https://dualrec.malkadigital.com/en/blog/loom-vs-obs/): quick link and 5-minute cap versus no limits and setup, and when the webcam needs its own file
 - [How to record a Google Meet call for free on Windows](https://dualrec.malkadigital.com/en/blog/record-google-meet-free-windows/): recording the call with system audio, microphone and webcam when Meet itself does not offer recording
+- [How to transcribe a recording for free on Windows](https://dualrec.malkadigital.com/en/blog/transcribe-recording-free-offline-windows/): text and SRT captions made on your computer, without uploading the audio
 - [Blog index](https://dualrec.malkadigital.com/en/blog/) and [RSS feed](https://dualrec.malkadigital.com/en/blog/feed.xml)
 
 ## Guías (Español)
@@ -42,9 +44,10 @@ Key facts:
 - [Cómo hacer reels, Shorts y TikToks verticales desde una grabación de pantalla](https://dualrec.malkadigital.com/blog/reels-shorts-tiktok-desde-grabacion-de-pantalla/): armar videos 9:16 con la pantalla y la cámara en archivos separados
 - [Cómo armar videos y reels con IA: Dualrec conectado a Claude](https://dualrec.malkadigital.com/blog/editar-videos-con-claude-ia-mcp/): el conector MCP, cómo conectarlo y qué pedirle
 - [5 alternativas gratis a Loom para Windows (2026)](https://dualrec.malkadigital.com/blog/alternativa-gratis-a-loom-windows/): OBS, ShareX, Clipchamp, ScreenPal y Dualrec comparados por límite de tiempo, cuenta y link
-- [Cómo convertir una clase grabada en reels con IA](https://dualrec.malkadigital.com/blog/convertir-clase-grabada-en-reels/): grabar con Dualrec, darle a Claude la transcripción o los minutos y obtener reels verticales con subtítulos
+- [Cómo convertir una clase grabada en reels con IA](https://dualrec.malkadigital.com/blog/convertir-clase-grabada-en-reels/): grabar con Dualrec, transcribirla, dejar que Claude elija los momentos y obtener reels verticales con subtítulos
 - [Loom vs OBS: cuál conviene para grabar pantalla y cámara (2026)](https://dualrec.malkadigital.com/blog/loom-vs-obs/): link rápido con tope de 5 minutos contra sin límites con configuración, y cuándo conviene la cámara aparte
 - [Cómo grabar una reunión de Google Meet gratis en Windows](https://dualrec.malkadigital.com/blog/grabar-reunion-google-meet-gratis-windows/): grabar la llamada con audio del sistema, micrófono y cámara cuando Meet no ofrece grabar
+- [Cómo transcribir una grabación gratis en Windows](https://dualrec.malkadigital.com/blog/transcribir-audio-a-texto-gratis-windows/): texto y subtítulos SRT hechos en tu computadora, sin subir el audio
 - [Índice del blog](https://dualrec.malkadigital.com/blog/) y [feed RSS](https://dualrec.malkadigital.com/blog/feed.xml)
 
 ## Optional

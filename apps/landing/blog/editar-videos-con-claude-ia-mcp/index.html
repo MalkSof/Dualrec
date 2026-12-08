@@ -24,6 +24,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Dualrec: pantalla, cámara, micrófono y audio del sistema en cuatro archivos separados" />
     <meta property="article:published_time" content="2026-11-22" />
+    <meta property="article:modified_time" content="2026-12-08" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cómo armar videos y reels con IA: Dualrec conectado a Claude — Dualrec" />
     <meta name="twitter:description" content="Dualrec trae un conector MCP para Claude. Pedile en palabras que saque los silencios, ponga la cámara en una burbuja o arme un reel vertical, y exporta el MP4 en tu computadora." />
@@ -35,7 +36,7 @@
   "headline": "Cómo armar videos y reels con IA: Dualrec conectado a Claude",
   "description": "Dualrec trae un conector MCP para Claude. Pedile en palabras que saque los silencios, ponga la cámara en una burbuja o arme un reel vertical, y exporta el MP4 en tu computadora.",
   "datePublished": "2026-11-22",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-12-08",
   "inLanguage": "es",
   "url": "https://dualrec.malkadigital.com/blog/editar-videos-con-claude-ia-mcp/",
   "mainEntityOfPage": {
@@ -43,7 +44,7 @@
     "@id": "https://dualrec.malkadigital.com/blog/editar-videos-con-claude-ia-mcp/"
   },
   "image": "https://dualrec.malkadigital.com/assets/og-es.png",
-  "wordCount": 754,
+  "wordCount": 814,
   "author": {
     "@type": "Organization",
     "name": "Malka Digital",
@@ -100,7 +101,7 @@
       "name": "¿Mis videos se suben a internet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Los videos se exportan en tu computadora y quedan en la carpeta de la grabación. Claude recibe los datos de la grabación y las imágenes sueltas que pide para ver qué hay en pantalla."
+        "text": "No. Los videos se exportan en tu computadora y quedan en la carpeta de la grabación. Claude recibe los datos de la grabación, el texto de la transcripción si la usa y las imágenes sueltas que pide para ver qué hay en pantalla."
       }
     },
     {
@@ -116,7 +117,7 @@
       "name": "¿Puede generar los subtítulos solo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Todavía no. Dualrec pega en el video los subtítulos que le pases con sus tiempos, pero no transcribe el audio."
+        "text": "Sí, desde la versión 0.1.6. Dualrec transcribe la voz en tu computadora y Claude usa ese texto para los subtítulos. También podés pasarle los tuyos."
       }
     }
   ]
@@ -144,7 +145,7 @@
         <article class="post">
           <p class="crumbs"><a href="../../">Dualrec</a> › <a href="../../blog/">Blog</a></p>
           <h1>Cómo armar videos y reels con IA: Dualrec conectado a Claude</h1>
-          <p class="post-meta"><time datetime="2026-11-22">22 de noviembre de 2026</time> · 4 min de lectura · <a href="../../en/blog/edit-videos-with-claude-ai-mcp/" hreflang="en" lang="en">Read this in English</a></p>
+          <p class="post-meta"><time datetime="2026-11-22">22 de noviembre de 2026</time> · 4 min de lectura · Actualizada el 8 de diciembre de 2026 · <a href="../../en/blog/edit-videos-with-claude-ai-mcp/" hreflang="en" lang="en">Read this in English</a></p>
           <aside class="post-cta">
             <p><strong>Dualrec</strong> es un grabador gratuito para Windows 10 y 11: guarda pantalla, cámara, micrófono y audio del sistema en cuatro archivos sincronizados.</p>
             <div class="cta">
@@ -160,20 +161,22 @@
 <p>Funciona porque Dualrec guarda la pantalla, la cámara, el micrófono y el audio del sistema en archivos separados. Con las piezas sueltas, un asistente puede decidir dónde va cada una sin tener que desarmar un video ya mezclado.</p>
 
 <h2>Qué es el conector</h2>
-<p>Es un servidor MCP (Model Context Protocol), el estándar que usan los asistentes para conectarse con programas. Viene dentro de Dualrec: no hay nada extra que instalar ni una cuenta nueva que crear. Cuando Claude lo usa, Dualrec le da cinco herramientas:</p>
+<p>Es un servidor MCP (Model Context Protocol), el estándar que usan los asistentes para conectarse con programas. Viene dentro de Dualrec: no hay nada extra que instalar ni una cuenta nueva que crear. Cuando Claude lo usa, Dualrec le da siete herramientas:</p>
 <ul>
   <li><strong>Ver tus grabaciones</strong>: la lista, la duración y qué pistas tiene cada una.</li>
   <li><strong>Detectar dónde hablás</strong>: analiza el micrófono y marca los tramos con voz y los silencios.</li>
   <li><strong>Mirar la grabación</strong>: saca imágenes de la pantalla y de la cámara en los segundos que haga falta, para saber qué se está mostrando.</li>
+  <li><strong>Transcribir</strong> (desde la 0.1.6): pasa la voz a texto con tiempos, en tu computadora.</li>
+  <li><strong>Leer la transcripción</strong>, entera o por partes, para saber qué decís en cada momento.</li>
   <li><strong>Exportar un video</strong>: combina las pistas y guarda un MP4 terminado.</li>
   <li><strong>Consultar una exportación</strong> que todavía está en curso.</li>
 </ul>
-<p>Los videos se arman en tu computadora, con el mismo FFmpeg que usa Dualrec para grabar. Los archivos de video no se suben a ningún lado. Lo que sí recibe Claude es lo que le devuelven las herramientas: los datos de la grabación y las imágenes que pide para mirar.</p>
+<p>Los videos se arman en tu computadora, con el mismo FFmpeg que usa Dualrec para grabar. Los archivos de video no se suben a ningún lado. Lo que sí recibe Claude es lo que le devuelven las herramientas: los datos de la grabación, el texto de la transcripción y las imágenes que pide para mirar.</p>
 
 <h2>Cómo conectarlo</h2>
 <h3>Con Claude Desktop</h3>
 <ol>
-  <li>Instalá <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">Dualrec 0.1.2 o posterior</a> y la app de Claude para escritorio.</li>
+  <li>Instalá <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">la última versión de Dualrec</a> y la app de Claude para escritorio.</li>
   <li>En Dualrec, abrí la sección <strong>Claude (IA)</strong> y apretá <strong>Conectar con Claude Desktop</strong>.</li>
   <li>Cerrá Claude del todo (también desde la bandeja del sistema) y volvé a abrirlo.</li>
 </ol>
@@ -185,6 +188,7 @@
   <li>"Armá un video horizontal con mi última grabación: sacá los silencios y dejá la cámara en una burbuja abajo a la derecha."</li>
   <li>"Hacé un reel vertical de 30 segundos con la parte donde muestro el panel. Pantalla arriba, cámara abajo y zoom en la tabla."</li>
   <li>"Exportá solo la cámara en formato cuadrado, del minuto 2 al 3."</li>
+  <li>"Transcribí la grabación, elegí el mejor momento y hacé un reel con subtítulos."</li>
   <li>"Poné este título arriba los primeros segundos y estos subtítulos en estos tiempos."</li>
 </ul>
 
@@ -202,18 +206,18 @@
 <p>Cada video queda en la subcarpeta <code>exports</code> de la grabación.</p>
 
 <h2>Lo que todavía no hace</h2>
-<p>Claude no escucha el audio. Sabe <em>cuándo</em> hablás, por los silencios, y <em>qué</em> hay en pantalla, por las imágenes, pero no lo que decís. Por eso los subtítulos se arman a partir de un texto que le pases, y conviene indicarle qué parte te interesa ("donde muestro el panel", "del minuto 2 al 3"). La transcripción automática está en los planes.</p>
+<p>Claude no escucha el audio: lee la transcripción. Por eso no distingue tonos ni sabe quién habla, y conviene revisar los nombres propios. Si ya sabés qué parte te interesa, decíselo ("donde muestro el panel", "del minuto 2 al 3"). Tampoco trabaja con videos grabados con otros programas. El paso a paso del texto está en <a href="../../blog/transcribir-audio-a-texto-gratis-windows/">cómo transcribir una grabación gratis</a>.</p>
 <p>Si querés entender la base de todo esto, leé <a href="../../blog/por-que-grabar-en-pistas-separadas/">por qué grabar en pistas separadas mejora la edición</a>. Y si preferís hacerlo a mano, está la guía para <a href="../../blog/reels-shorts-tiktok-desde-grabacion-de-pantalla/">armar videos verticales en el editor</a>.</p>
 
 <h2 id="faq">Preguntas frecuentes</h2>
 <h3>¿Necesito pagar para usar el conector?</h3>
 <p>Dualrec y su conector son gratis. Lo que necesitás es la app de Claude (Claude Desktop o Claude Code) con tu cuenta de Claude.</p>
 <h3>¿Mis videos se suben a internet?</h3>
-<p>No. Los videos se exportan en tu computadora y quedan en la carpeta de la grabación. Claude recibe los datos de la grabación y las imágenes sueltas que pide para ver qué hay en pantalla.</p>
+<p>No. Los videos se exportan en tu computadora y quedan en la carpeta de la grabación. Claude recibe los datos de la grabación, el texto de la transcripción si la usa y las imágenes sueltas que pide para ver qué hay en pantalla.</p>
 <h3>¿Funciona con otros asistentes?</h3>
 <p>El conector usa el protocolo MCP estándar, así que debería funcionar con cualquier programa compatible que pueda ejecutar un servidor MCP local. Está probado con Claude.</p>
 <h3>¿Puede generar los subtítulos solo?</h3>
-<p>Todavía no. Dualrec pega en el video los subtítulos que le pases con sus tiempos, pero no transcribe el audio.</p>
+<p>Sí, desde la versión 0.1.6. Dualrec transcribe la voz en tu computadora y Claude usa ese texto para los subtítulos. También podés pasarle los tuyos.</p>
           </div>
         </article>
       </main>
@@ -221,6 +225,12 @@
       <section class="more">
         <h2>Más notas del blog</h2>
         <div class="post-list">
+          <a class="post-card" href="../../blog/transcribir-audio-a-texto-gratis-windows/">
+            <time datetime="2026-12-08">8 de diciembre de 2026</time>
+            <h3>Cómo transcribir una grabación gratis en Windows</h3>
+            <p>Pasá la voz de tus clases y tutoriales a texto con Dualrec: te deja la transcripción y los subtítulos SRT, gratis, sin cuenta y sin subir el audio.</p>
+            <span class="go">Leer la nota →</span>
+          </a>
           <a class="post-card" href="../../blog/grabar-reunion-google-meet-gratis-windows/">
             <time datetime="2026-12-06">6 de diciembre de 2026</time>
             <h3>Cómo grabar una reunión de Google Meet gratis en Windows</h3>
@@ -231,12 +241,6 @@
             <time datetime="2026-12-06">6 de diciembre de 2026</time>
             <h3>Loom vs OBS: cuál conviene para grabar pantalla y cámara (2026)</h3>
             <p>Loom es rápido y te da un link, pero corta a los 5 minutos en el plan gratis. OBS no tiene límites, pero hay que configurarlo. Cuándo conviene cada uno y qué hacer si querés la cámara aparte.</p>
-            <span class="go">Leer la nota →</span>
-          </a>
-          <a class="post-card" href="../../blog/convertir-clase-grabada-en-reels/">
-            <time datetime="2026-12-03">3 de diciembre de 2026</time>
-            <h3>Cómo convertir una clase grabada en reels con IA</h3>
-            <p>Guía para profes, coaches y creadores de cursos: grabá tu clase con Dualrec y pedile a Claude reels verticales con subtítulos, sin silencios y con la cámara abajo.</p>
             <span class="go">Leer la nota →</span>
           </a>
         </div>

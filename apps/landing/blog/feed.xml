@@ -5,8 +5,15 @@
     <link>https://dualrec.malkadigital.com/blog/</link>
     <description>Guías y consejos para grabar la pantalla y la cámara en Windows, editar con pistas separadas y sacar videos horizontales y verticales de una misma grabación.</description>
     <language>es-AR</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://dualrec.malkadigital.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cómo transcribir una grabación gratis en Windows</title>
+      <link>https://dualrec.malkadigital.com/blog/transcribir-audio-a-texto-gratis-windows/</link>
+      <guid isPermaLink="true">https://dualrec.malkadigital.com/blog/transcribir-audio-a-texto-gratis-windows/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Pasá la voz de tus clases y tutoriales a texto con Dualrec: te deja la transcripción y los subtítulos SRT, gratis, sin cuenta y sin subir el audio.</description>
+    </item>
     <item>
       <title>Cómo grabar una reunión de Google Meet gratis en Windows</title>
       <link>https://dualrec.malkadigital.com/blog/grabar-reunion-google-meet-gratis-windows/</link>

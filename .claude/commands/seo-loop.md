@@ -21,8 +21,8 @@ Nota de foco de esta corrida (si el usuario la dio): $ARGUMENTS
   home en el sitemap se editan a mano.
 - Al sumar notas, agregarlas también en `apps/landing/llms.txt` (ES y EN).
 - Nombres de la app: Grabar/Record, Cortar/Stop, Ctrl+Alt+R graba, Ctrl+Alt+P pausa,
-  "Conectar con Claude Desktop", "Copiar pedido". Claude no escucha el audio: detecta tramos
-  de voz y mira fotogramas. Dualrec es solo para Windows 10 y 11, sin link para compartir.
+  "Conectar con Claude Desktop", "Copiar pedido". "Transcribir"/"Transcribe" (desde 0.1.6, en la compu).
+  Claude no escucha el audio: lee la transcripción, detecta tramos de voz y mira fotogramas. Dualrec es solo para Windows 10 y 11, sin link para compartir.
 - Voz: voseo, frases cortas, sin exagerar. Si comparás con otras herramientas, aclará que
   Dualrec lo hacemos nosotros y decí cuándo conviene otra.
 

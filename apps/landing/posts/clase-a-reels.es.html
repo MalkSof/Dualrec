@@ -3,6 +3,7 @@ slug: convertir-clase-grabada-en-reels
 title: Cómo convertir una clase grabada en reels con IA
 description: Guía para profes, coaches y creadores de cursos: grabá tu clase con Dualrec y pedile a Claude reels verticales con subtítulos, sin silencios y con la cámara abajo.
 date: 2026-12-03
+updated: 2026-12-08
 -->
 <p>Una clase de una hora tiene, casi siempre, entre cinco y diez momentos que funcionan solos: un error común, un ejemplo con números, la respuesta a una buena pregunta. Esos fragmentos de 30 a 60 segundos son los reels que te traen alumnos nuevos. El problema es que encontrarlos, cortarlos y ponerles subtítulos lleva horas.</p>
 <p>Esta guía muestra cómo hacerlo en minutos: grabás la clase con <strong>Dualrec</strong>, que es gratis, y le pedís a <strong>Claude</strong> que arme los reels. La IA corta, encuadra, saca los silencios, agrega el título y los subtítulos, y exporta los videos listos para Instagram, TikTok o YouTube Shorts.</p>
@@ -23,27 +24,27 @@ date: 2026-12-03
 <p>En Dualrec, abrí la sección <strong>Claude (IA)</strong> y tocá <strong>Conectar con Claude Desktop</strong>. Reiniciá Claude y listo: desde ese momento Claude puede ver tus grabaciones, mirar fotogramas de la pantalla y la cámara, y exportar videos. Todo se procesa en tu compu; los archivos de video no se suben a ningún lado. El detalle está en <a href="{{post:editar-con-claude}}">cómo editar videos con Claude</a>.</p>
 
 <h2>Paso 3: decile a Claude qué partes valen la pena</h2>
-<p>Hay algo importante que conviene saber: <strong>Claude no escucha el audio</strong>. Sabe en qué tramos estás hablando, porque Dualrec los detecta en el micrófono, y puede mirar fotogramas para ver qué estás mostrando. Pero no sabe qué decís.</p>
-<p>Por eso, para elegir bien los momentos, dale una de estas tres cosas:</p>
+<p>Hay algo importante que conviene saber: <strong>Claude no escucha el audio</strong>. Sabe en qué tramos estás hablando, porque Dualrec los detecta en el micrófono, y puede mirar fotogramas para ver qué estás mostrando. Para saber qué decís, lee la transcripción.</p>
+<p>Para que elija bien los momentos, dale una o más de estas cosas:</p>
 <ul>
-  <li><strong>La transcripción de la clase.</strong> Zoom, Meet y Teams la generan si la activás, y YouTube la crea sola si subís la clase como video no listado. Con tiempos es lo ideal.</li>
+  <li><strong>La transcripción de la clase.</strong> Desde la versión 0.1.6, Dualrec la hace en tu compu: tocá <strong>Transcribir</strong> en la grabación o pedíselo a Claude. Acá está <a href="{{post:transcribir-local}}">cómo transcribir gratis</a>, paso a paso.</li>
   <li><strong>Los minutos que anotaste</strong> y de qué habla cada uno.</li>
   <li><strong>El temario de la clase</strong>, para que Claude busque en los fotogramas dónde aparece cada tema.</li>
 </ul>
 
 <h2>Paso 4: pedí los reels</h2>
 <p>Con la grabación y la información del paso 3, escribile a Claude algo así:</p>
-<blockquote><p>Con Dualrec, de mi grabación «Clase 3: embudos», hacé 3 reels verticales de 30 a 60 segundos. Pantalla arriba y cámara abajo, cortá los silencios y ponele a cada uno un título gancho de pocas palabras. Los momentos buenos son: minuto 4, el error más común; minuto 18, el ejemplo con números; minuto 32, la pregunta sobre precios. Usá esta transcripción para los subtítulos: (pegás el texto).</p></blockquote>
+<blockquote><p>Con Dualrec, de mi grabación «Clase 3: embudos», hacé 3 reels verticales de 30 a 60 segundos. Pantalla arriba y cámara abajo, cortá los silencios y ponele a cada uno un título gancho de pocas palabras. Los momentos buenos son: minuto 4, el error más común; minuto 18, el ejemplo con números; minuto 32, la pregunta sobre precios. Usá la transcripción para los subtítulos.</p></blockquote>
 <p>Claude arma cada reel por separado y los guarda en la carpeta de exportaciones de esa grabación. Si querés ajustar algo, lo pedís igual: "en el segundo, ampliá más la pantalla", "sacá los primeros 3 segundos" o "cambiá el título por uno más corto".</p>
-<p>Atajo: cuando cortás una grabación, Dualrec muestra un pedido listo en el botón <strong>Copiar pedido</strong>. Lo pegás en Claude y le sumás los minutos o la transcripción.</p>
+<p>Atajo: cuando cortás una grabación, Dualrec muestra un pedido listo en el botón <strong>Copiar pedido</strong>. Lo pegás en Claude y le sumás los minutos que te interesan.</p>
 
 <h2>Paso 5: los subtítulos</h2>
-<p>Los subtítulos quedan grabados en el video, que es lo que mejor funciona en redes porque la mayoría mira sin sonido. Como Claude no escucha, el texto sale de lo que le pases:</p>
+<p>Los subtítulos quedan grabados en el video, que es lo que mejor funciona en redes porque la mayoría mira sin sonido. El texto puede salir de dos lugares:</p>
 <ul>
-  <li>Con una <strong>transcripción con tiempos</strong>, los subtítulos quedan sincronizados con precisión.</li>
-  <li>Con <strong>texto sin tiempos</strong>, Claude lo reparte en los tramos donde detectó tu voz. Queda bien en frases cortas, pero conviene revisarlo.</li>
+  <li>De la <strong>transcripción de Dualrec</strong>, que ya tiene los tiempos: los subtítulos siguen tu voz.</li>
+  <li>De un <strong>texto que le pases</strong>. Si no tiene tiempos, Claude lo reparte en los tramos donde detectó tu voz.</li>
 </ul>
-<p>La transcripción automática dentro de Dualrec está en desarrollo.</p>
+<p>En los dos casos, revisá nombres, marcas y números antes de publicar.</p>
 
 <h2>Qué momentos de una clase funcionan como reel</h2>
 <ul>
@@ -62,8 +63,8 @@ date: 2026-12-03
 <h3>¿Sirve una clase que ya grabé en Zoom?</h3>
 <p>Por ahora no directamente: Claude trabaja con las grabaciones hechas con Dualrec, que guardan cada fuente por separado. Para las próximas clases, grabá con Dualrec al mismo tiempo que das la clase por Zoom o Meet.</p>
 <h3>¿Claude escucha lo que digo en la clase?</h3>
-<p>No. Detecta en qué tramos hablás y puede ver fotogramas de la pantalla y la cámara, pero el contenido de lo que decís lo toma de la transcripción o de las indicaciones que le des.</p>
+<p>No. Detecta en qué tramos hablás y puede ver fotogramas de la pantalla y la cámara, pero el contenido de lo que decís lo lee en la transcripción que Dualrec hace en tu computadora, o lo toma de las indicaciones que le des.</p>
 <h3>¿Se suben mis clases a internet?</h3>
-<p>No. Dualrec graba y exporta en tu computadora. Claude solo recibe los datos de la grabación y los fotogramas que pide para mirar.</p>
+<p>No. Dualrec graba y exporta en tu computadora. Claude solo recibe los datos de la grabación, el texto de la transcripción si la usa y los fotogramas que pide para mirar.</p>
 <h3>¿Cuánto cuesta?</h3>
 <p>Dualrec es gratis, sin marca de agua ni límite de tiempo. Para la edición con IA necesitás Claude Desktop.</p>

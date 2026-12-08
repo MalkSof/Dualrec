@@ -1,0 +1,67 @@
+<!--
+slug: transcribir-audio-a-texto-gratis-windows
+title: Cómo transcribir una grabación gratis en Windows
+description: Pasá la voz de tus clases y tutoriales a texto con Dualrec: te deja la transcripción y los subtítulos SRT, gratis, sin cuenta y sin subir el audio.
+date: 2026-12-08
+-->
+<p>Transcribir a mano es lento: escuchás, pausás, escribís y volvés atrás. Muchos servicios lo hacen por vos, pero suelen pedirte que subas el audio, que crees una cuenta o que pagues a partir de cierta cantidad de minutos.</p>
+<p>Desde la versión 0.1.6, <strong>Dualrec</strong> transcribe lo que grabás en tu propia computadora. Dualrec lo hacemos nosotros: es un grabador gratis para Windows. Esta guía muestra cómo usarlo, para qué sirve cada archivo y en qué casos te conviene otra herramienta.</p>
+
+<h2>Qué vas a obtener</h2>
+<p>Al terminar, en la carpeta de la grabación aparecen estos archivos:</p>
+<ul>
+  <li><code>transcript.txt</code>: el texto de lo que dijiste, para leer, buscar o copiar.</li>
+  <li><code>transcript.srt</code>: los subtítulos con sus tiempos. Es un formato que aceptan YouTube y la mayoría de los editores de video.</li>
+  <li><code>transcript.json</code>: los mismos datos para programas. Lo usa el conector de Claude y no hace falta que lo abras.</li>
+</ul>
+
+<h2>Cómo transcribir, paso a paso</h2>
+<ol>
+  <li><strong>Instalá Dualrec.</strong> <a href="{{download}}">Descargá el instalador</a> para Windows 10 u 11. Si ya lo tenías, instalá la versión nueva encima. Windows puede mostrar un aviso porque el instalador todavía no está firmado.</li>
+  <li><strong>Grabá.</strong> Elegí el micrófono y apretá <strong>Grabar</strong>, o <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>. Podés grabar pantalla y cámara, o usar el modo <strong>Solo audio</strong> si únicamente necesitás la voz.</li>
+  <li><strong>Cortá y tocá Transcribir.</strong> El botón aparece al terminar y también en cada una de tus grabaciones recientes.</li>
+  <li><strong>Esperá a que termine.</strong> La primera vez descarga el modelo de voz, que pesa 190 MB. Una barra muestra el avance y podés cancelar cuando quieras.</li>
+  <li><strong>Abrí la carpeta.</strong> Ahí están el texto y los subtítulos.</li>
+</ol>
+<p>El idioma se detecta solo. Cuánto tarda depende de la duración de la grabación y de tu procesador.</p>
+
+<h2>¿El audio se sube a algún lado?</h2>
+<p>No. Dualrec usa <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a>, un programa de código abierto que ejecuta en tu computadora el modelo de voz Whisper, de OpenAI. Internet hace falta una sola vez, para bajar ese modelo. Después podés transcribir sin conexión.</p>
+<p>Es útil si grabás clases con alumnos, reuniones de trabajo o material que todavía no publicaste. Si en la grabación hablan otras personas, avisales antes de grabar.</p>
+
+<h2>Cómo usar los subtítulos</h2>
+<ul>
+  <li><strong>En YouTube:</strong> subí <code>transcript.srt</code> en la sección de subtítulos del video, con la opción de archivo con tiempos.</li>
+  <li><strong>En tu editor:</strong> importá el SRT y ponelo al inicio de la línea de tiempo, junto con los videos de Dualrec. Como las pistas arrancan en el mismo instante, los tiempos coinciden. Si después cortás el video, cortá también los subtítulos.</li>
+  <li><strong>Como texto:</strong> con <code>transcript.txt</code> podés armar el resumen de la clase, un apunte para tus alumnos o la descripción del video.</li>
+</ul>
+
+<h2>De la transcripción al reel, con Claude</h2>
+<p>Si usás Claude, podés conectarlo con Dualrec y pedirle que edite. Claude no escucha el audio, pero puede leer la transcripción: así sabe qué dijiste y en qué segundo. Por ejemplo:</p>
+<blockquote><p>Con Dualrec, transcribí mi última grabación, elegí el mejor momento y hacé un reel vertical de 40 segundos con subtítulos y sin silencios.</p></blockquote>
+<p>El video se arma en tu computadora. A Claude le llegan el texto de la transcripción y las imágenes sueltas que pide para ver qué hay en pantalla, no los archivos de audio ni de video. Los pasos para conectarlo están en <a href="{{post:editar-con-claude}}">cómo armar videos con Claude</a>, y hay un ejemplo completo en <a href="{{post:clase-a-reels}}">cómo convertir una clase en reels</a>.</p>
+
+<h2>Cómo lograr una transcripción más precisa</h2>
+<ul>
+  <li><strong>Acercá el micrófono.</strong> Es lo que más ayuda. La voz lejana y con eco genera errores.</li>
+  <li><strong>Evitá la música de fondo</strong> mientras hablás. Se puede sumar en la edición.</li>
+  <li><strong>Revisá nombres, marcas y números.</strong> Son lo que más se confunde, en esta y en cualquier transcripción automática.</li>
+  <li><strong>Leé todo antes de publicar.</strong> Corregir unas palabras lleva mucho menos que escribir desde cero.</li>
+</ul>
+
+<h2>Cuándo conviene otra herramienta</h2>
+<ul>
+  <li><strong>Ya tenés el video grabado con otro programa.</strong> Por ahora Dualrec solo transcribe lo que grabaste con Dualrec. Si lo vas a publicar en YouTube, podés usar sus subtítulos automáticos.</li>
+  <li><strong>Necesitás saber quién habla.</strong> Dualrec no separa el texto por persona.</li>
+  <li><strong>Usás Mac, o una computadora muy vieja.</strong> Dualrec funciona en Windows, y la transcripción necesita un procesador con AVX2, algo que tienen casi todos los de la última década.</li>
+</ul>
+
+<!-- faq -->
+<h3>¿Es gratis de verdad?</h3>
+<p>Sí. La transcripción viene incluida en Dualrec, sin cuenta y sin cobro por minuto. Claude es aparte y solo lo necesitás si querés que la IA edite el video.</p>
+<h3>¿Transcribe lo que dicen los demás en una reunión?</h3>
+<p>El botón Transcribir usa tu micrófono. Si grabaste también el audio del sistema, donde quedan las voces de los demás, podés pedirle a Claude que transcriba las dos pistas. Si la grabación no tiene micrófono, el botón usa el audio del sistema.</p>
+<h3>¿Funciona sin internet?</h3>
+<p>Sí, después de la primera vez. Dualrec baja el modelo de voz una sola vez y lo guarda en tu computadora.</p>
+<h3>¿Puedo transcribir un MP3 o un video que ya tengo?</h3>
+<p>Todavía no. Dualrec transcribe las grabaciones hechas con la app.</p>

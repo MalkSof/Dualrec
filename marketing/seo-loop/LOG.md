@@ -71,3 +71,18 @@ cambió, qué hipótesis se planteó y qué revisar la próxima vez. **No borrar
 - [ ] Posición del cluster "loom alternative": ¿bajó de 23?
 - [ ] ¿Indexaron `loom-vs-obs` y la nota de Meet? ¿Y clase a reels en español?
 - [ ] ¿Primer clic? ¿Subieron las descargas desde 19?
+
+---
+
+## Fuera de ciclo — 2026-12-08 (versión 0.1.6, transcripción)
+
+No es una iteración: se publica por el lanzamiento. Datos en `data/2026-12-07.json` (107 impresiones, 0 clics).
+
+**Cambios**
+- Nota nueva `transcribir-local` (ES `transcribir-audio-a-texto-gratis-windows`, EN
+  `transcribe-recording-free-offline-windows`), con enlaces desde la home, `editar-con-claude` y `clase-a-reels`.
+- `editar-con-claude` y `clase-a-reels`: corregido lo que decía que Dualrec no transcribe. Title y H1 iguales.
+- `alternativa-loom`: solo se sacó "no transcribe" de la lista de faltantes. Sigue congelada.
+
+**Para revisar la próxima**
+- [ ] ¿Indexaron la nota de transcripción? ¿Trae impresiones propias?
