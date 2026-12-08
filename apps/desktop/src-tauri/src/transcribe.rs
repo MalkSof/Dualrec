@@ -366,17 +366,27 @@ fn parse(raw: &str, offset: f64, dur: f64) -> Result<(String, Vec<Line>), String
 /// Saca lo que no es voz: rótulos como "[Música]" y frases que Whisper inventa
 /// en los silencios.
 fn clean(lines: Vec<Line>, speech: &[Seg]) -> Vec<Line> {
-    let mut out: Vec<Line> = lines
-        .into_iter()
-        .filter(|l| {
-            let label = [('[', ']'), ('(', ')'), ('*', '*'), ('♪', '♪')]
-                .iter()
-                .any(|(a, b)| l.text.starts_with(*a) && l.text.ends_with(*b));
-            let len = l.end - l.start;
-            let voiced: f64 = speech.iter().map(|s| (l.end.min(s.1) - l.start.max(s.0)).max(0.0)).sum();
-            l.text.chars().any(char::is_alphanumeric) && !label && len > 0.0 && voiced >= len * 0.25
-        })
-        .collect();
+    let mut out: Vec<Line> = Vec::new();
+    for l in lines {
+        let label = [('[', ']'), ('(', ')'), ('*', '*'), ('♪', '♪')]
+            .iter()
+            .any(|(a, b)| l.text.starts_with(*a) && l.text.ends_with(*b));
+        if label || !l.text.chars().any(char::is_alphanumeric) {
+            continue;
+        }
+        let len = l.end - l.start;
+        let voiced: f64 = speech.iter().map(|s| (l.end.min(s.1) - l.start.max(s.0)).max(0.0)).sum();
+        if len > 0.0 && voiced >= len * 0.25 {
+            out.push(l);
+        } else if let Some(p) = out.last_mut() {
+            // Whisper a veces ubica el final de una frase un poco después de la voz.
+            // Si completa la línea anterior no es un invento: se suma a esa línea.
+            if !ends_sentence(&p.text) && l.start - p.end < 0.3 {
+                p.text.push(' ');
+                p.text.push_str(&l.text);
+            }
+        }
+    }
     // Una palabra suelta al final de una frase dura lo suficiente para leerse.
     for i in 0..out.len() {
         let next = out.get(i + 1).map_or(f64::MAX, |n| n.start);
@@ -403,12 +413,16 @@ fn to_srt(lines: &[Line]) -> String {
         .collect()
 }
 
+fn ends_sentence(text: &str) -> bool {
+    text.ends_with(['.', '?', '!', '…'])
+}
+
 /// Une los tramos cortos en frases, para leerlos de corrido.
 pub fn sentences(lines: &[Line]) -> Vec<Line> {
     let mut out: Vec<Line> = Vec::new();
     for l in lines {
         match out.last_mut() {
-            Some(p) if !p.text.ends_with(['.', '?', '!', '…']) && l.start - p.end < 1.5 && p.text.len() < 400 => {
+            Some(p) if !ends_sentence(&p.text) && l.start - p.end < 1.5 && p.text.len() < 400 => {
                 p.text.push(' ');
                 p.text.push_str(&l.text);
                 p.end = l.end;
@@ -472,6 +486,16 @@ mod tests {
             l(20.0, 25.0, "Gracias por ver el video"),
         ];
         assert_eq!(clean(lines, &[(0.0, 4.0)]), vec![l(0.0, 2.0, "Hola a todos")]);
+    }
+
+    #[test]
+    fn keeps_the_end_of_a_sentence_placed_after_the_voice() {
+        let lines = vec![
+            l(34.7, 39.56, "Depende de cuántos"),
+            l(39.56, 41.06, "compran."),
+            l(41.06, 44.0, "Gracias por ver el video."),
+        ];
+        assert_eq!(clean(lines, &[(35.5, 39.25)]), vec![l(34.7, 39.56, "Depende de cuántos compran.")]);
     }
 
     #[test]
