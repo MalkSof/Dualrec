@@ -56,10 +56,18 @@ Dualrec incluye un servidor MCP local para que un asistente arme videos a partir
 | `list_recordings` | Lista las grabaciones con duración, pistas y exportaciones. |
 | `get_recording` | Detalle de una grabación y tramos con voz (detección de silencios del micrófono). |
 | `get_frames` | Imágenes de la pantalla y la cámara en los segundos pedidos. |
+| `transcribe` | Pasa la voz a texto con tiempos, en la computadora. La primera vez baja el modelo de voz (190 MB), previa confirmación. |
+| `get_transcript` | Lee la transcripción, entera o por tramos. |
 | `render` | Exporta un MP4: horizontal, vertical o cuadrado; cámara en burbuja, apilado, lado a lado, solo pantalla o solo cámara; zoom, cortes, silencios afuera, título, subtítulos y audio nivelado. |
 | `render_status` | Estado de una exportación larga. |
 
-Los videos quedan en `exports/` dentro de la carpeta de la grabación. Todavía no transcribe el audio: los subtítulos se arman con el texto que se le pase. El código está en `apps/desktop/src-tauri/src/mcp.rs`.
+Los videos quedan en `exports/` dentro de la carpeta de la grabación. Los subtítulos salen de la transcripción (`auto_captions`) o del texto que se le pase. El código está en `apps/desktop/src-tauri/src/mcp.rs`.
+
+## Transcripción
+
+El botón **Transcribir** de cada grabación (o la herramienta `transcribe`) pasa la voz a texto con [whisper.cpp](https://github.com/ggml-org/whisper.cpp) y el modelo `small` cuantizado. El audio no sale de la computadora. Deja en la carpeta de la grabación `transcript.txt`, `transcript.srt` (sirve en cualquier editor) y `transcript.json`. Detecta el idioma solo y necesita un procesador con AVX2.
+
+El modelo se guarda una sola vez en `%LOCALAPPDATA%\com.malkadigital.dualrec\models`.
 
 ## Nube y link para compartir
 
@@ -103,6 +111,7 @@ infra/
   aws/            Plantillas de CloudFormation y script de despliegue
 scripts/
   fetch-ffmpeg.ps1   Baja el FFmpeg que se empaqueta con la app
+  build-whisper.ps1  Compila el motor de transcripción (whisper.cpp)
   make-icon.ps1      Genera el ícono fuente
 ```
 
@@ -116,6 +125,8 @@ scripts/
 | `audio.rs` | Micrófono y audio del sistema (WASAPI loopback) |
 | `ffmpeg.rs` | Sidecar de FFmpeg: detección de encoder y argumentos |
 | `recorder.rs` | Orquesta una grabación: pistas, sincronía, manifiesto |
+| `mcp.rs` | Conector para Claude: herramientas y exportación de videos |
+| `transcribe.rs` | Transcripción local con whisper.cpp y descarga del modelo |
 | `cloud.rs` | Subida multipart mientras se graba, con reintentos y reanudación |
 | `preview.rs` | Servidor local MJPEG para la burbuja |
 | `main.rs` | Comandos de Tauri, atajos globales y autoprueba |
@@ -160,10 +171,11 @@ Requisitos:
    - MSVC (recomendada por Tauri): instalar *Visual Studio Build Tools* con "Desarrollo para el escritorio con C++".
    - GNU (sin Visual Studio): `rustup default stable-x86_64-pc-windows-gnu` y un MinGW-w64 en el `PATH`, por ejemplo `winget install BrechtSanders.WinLibs.POSIX.UCRT`.
 3. **WebView2** (ya viene con Windows 11).
-4. **FFmpeg como sidecar**:
+4. **FFmpeg y whisper.cpp como sidecars** (el segundo se compila y necesita git y CMake; con la toolchain GNU, también Ninja):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/fetch-ffmpeg.ps1
+powershell -ExecutionPolicy Bypass -File scripts/build-whisper.ps1
 ```
 
 Después:
@@ -219,7 +231,7 @@ Variables útiles en desarrollo: `DUALREC_ENCODER=x264|nvenc|qsv|amf` fuerza el 
 | --- | --- | --- |
 | 1. Grabador local | App que graba pantalla, cámara, micrófono y audio del sistema en archivos separados | Windows listo · macOS pendiente |
 | 2. Nube | API FastAPI, subida multipart reanudable, link para compartir | Lista, probada en local · falta desplegarla en AWS |
-| 3. Procesamiento | Video compuesto, transcripción, resumen y capítulos | Pendiente |
+| 3. Procesamiento | Video compuesto, transcripción, resumen y capítulos | Transcripción local lista · resumen y capítulos pendientes |
 | 4. Chat con IA | Segmentos con embeddings, chat con citas al minuto | Pendiente |
 | 5. MCP + visual | Servidor MCP e indexado de lo que se ve en pantalla | Pendiente |
 
@@ -245,3 +257,5 @@ This program will not transfer any information to other networked systems unless
 ## Licencias de terceros
 
 Dualrec ejecuta **FFmpeg** como un programa aparte (sidecar). El build que baja `scripts/fetch-ffmpeg.ps1` está licenciado bajo **GPL v3**; su código fuente y licencia están en <https://ffmpeg.org> y <https://www.gyan.dev/ffmpeg/builds/>. Si se distribuye el instalador, hay que acompañarlo con ese aviso.
+
+La transcripción ejecuta **whisper.cpp** (licencia MIT, © The ggml authors), también como programa aparte, compilado con `scripts/build-whisper.ps1`. El modelo de voz es **Whisper**, de OpenAI (licencia MIT), convertido por el proyecto whisper.cpp.

@@ -1,5 +1,7 @@
 // En release no se abre una consola junto a la ventana.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// El listado de herramientas del conector es un `json!` largo.
+#![recursion_limit = "256"]
 
 mod audio;
 mod camera;
@@ -11,6 +13,7 @@ mod recorder;
 mod screen;
 mod mcp;
 mod screen_preview;
+mod transcribe;
 
 use audio::{AudioCapture, AudioSource};
 use camera::{CamShared, CameraHandle};
@@ -31,6 +34,7 @@ struct AppState {
     session: Mutex<Option<Session>>,
     /// Subidas a la nube de esta ejecución; la más nueva va primero.
     uploads: Mutex<Vec<Arc<Upload>>>,
+    transcription: Mutex<Option<Arc<transcribe::Job>>>,
     preview_port: u16,
     screen_preview: Arc<screen_preview::ScreenPreview>,
 }
@@ -440,6 +444,48 @@ fn claude_connect(dir: String) -> CmdResult<serde_json::Value> {
     Ok(mcp::claude_status(&dir))
 }
 
+#[derive(Serialize)]
+struct TranscribeStatus {
+    model_ready: bool,
+    model_mb: u64,
+    /// La transcripción en curso o la última de esta ejecución.
+    job: Option<transcribe::Progress>,
+}
+
+#[tauri::command(async)]
+fn transcribe_status(state: State<AppState>) -> TranscribeStatus {
+    TranscribeStatus {
+        model_ready: transcribe::model_ready(),
+        model_mb: transcribe::model_mb(),
+        job: state.transcription.lock().as_ref().map(|j| j.progress()),
+    }
+}
+
+/// Pasa a texto la voz de una grabación, en segundo plano.
+#[tauri::command(async)]
+fn transcribe_start(state: State<AppState>, dir: String) -> CmdResult<()> {
+    let mut slot = state.transcription.lock();
+    if slot.as_ref().is_some_and(|j| j.running()) {
+        return Err("Ya se está transcribiendo otra grabación. Esperá a que termine.".into());
+    }
+    let rec = mcp::Rec::open(&PathBuf::from(dir))?;
+    *slot = Some(transcribe::spawn(rec, transcribe::Options::default()));
+    Ok(())
+}
+
+#[tauri::command(async)]
+fn transcribe_cancel(state: State<AppState>) {
+    if let Some(j) = state.transcription.lock().as_ref() {
+        j.cancel();
+    }
+}
+
+/// De las carpetas pasadas, las que ya tienen transcripción.
+#[tauri::command(async)]
+fn transcribed(dirs: Vec<String>) -> Vec<String> {
+    dirs.into_iter().filter(|d| transcribe::exists(&PathBuf::from(d))).collect()
+}
+
 /// Muestra u oculta la burbuja flotante de la cámara.
 #[tauri::command]
 fn set_bubble(app: tauri::AppHandle, visible: bool) -> CmdResult<()> {
@@ -645,6 +691,7 @@ fn main() {
             mic: Mutex::new(None),
             session: Mutex::new(None),
             uploads: Mutex::new(Vec::new()),
+            transcription: Mutex::new(None),
             preview_port,
             screen_preview,
         })
@@ -678,6 +725,9 @@ fn main() {
                         // Lo que falte subir se retoma al volver a abrir la app.
                         finish_session(&state, s);
                     }
+                    if let Some(j) = state.transcription.lock().as_ref() {
+                        j.cancel();
+                    }
                     window.app_handle().exit(0);
                 }
             }
@@ -699,6 +749,10 @@ fn main() {
             copy_text,
             claude_status,
             claude_connect,
+            transcribe_status,
+            transcribe_start,
+            transcribe_cancel,
+            transcribed,
             cloud_check,
             cloud_defaults,
             resume_uploads,

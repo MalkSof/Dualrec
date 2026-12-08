@@ -26,11 +26,21 @@ jobs:
       - name: FFmpeg (sidecar)
         shell: pwsh
         run: ./scripts/fetch-ffmpeg.ps1
+      - name: Whisper (sidecar)
+        shell: pwsh
+        run: |
+          ./scripts/build-whisper.ps1
+          # Si el motor no arranca, no se publica nada.
+          & (Get-Item apps/desktop/src-tauri/binaries/whisper-*.exe).FullName --help
+          if ($LASTEXITCODE -ne 0) { throw "whisper no arranca" }
       - name: Compilar
         working-directory: apps/desktop
         run: |
           npm ci
           npm run tauri build
+      - name: Pruebas
+        working-directory: apps/desktop/src-tauri
+        run: cargo test --locked
       - name: Publicar
         shell: bash
         env:

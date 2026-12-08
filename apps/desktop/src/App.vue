@@ -14,6 +14,7 @@ import {
   type ScreenTarget,
   type Status,
   type Track,
+  type TranscribeStatus,
 } from "./api";
 import { lang, locale, native, t } from "./i18n";
 
@@ -292,9 +293,58 @@ async function loadRecent() {
   if (!settings.outDir) return;
   try {
     recent.value = await api.recordings(settings.outDir);
+    void loadTranscribed();
   } catch {
     recent.value = [];
   }
+}
+
+// ---------- Transcripción ----------
+
+const tx = ref<TranscribeStatus | null>(null);
+/** Carpetas de las grabaciones que ya tienen transcripción. */
+const txDone = ref<string[]>([]);
+const txBusy = computed(() => ["downloading", "preparing", "transcribing"].includes(tx.value?.job?.state ?? ""));
+
+async function loadTranscribed() {
+  const dirs = [...new Set([...(last.value ? [last.value.dir] : []), ...recent.value.map((m) => m.dir)])];
+  txDone.value = await api.transcribed(dirs).catch(() => []);
+}
+
+let txTimer = 0;
+async function pollTranscribe() {
+  clearTimeout(txTimer);
+  tx.value = await api.transcribeStatus().catch(() => tx.value);
+  if (txBusy.value) txTimer = window.setTimeout(pollTranscribe, 600);
+  else await loadTranscribed();
+}
+
+async function transcribe(dir: string) {
+  try {
+    await api.transcribeStart(dir);
+  } catch (e) {
+    fail(e);
+  }
+  await pollTranscribe();
+}
+
+/** Estado de la transcripción de una grabación, para mostrarlo en su lugar. */
+function txState(dir: string): "idle" | "busy" | "done" | "failed" {
+  const j = tx.value?.job;
+  if (j?.dir === dir && txBusy.value) return "busy";
+  if (txDone.value.includes(dir)) return "done";
+  return j?.dir === dir && j.state === "failed" ? "failed" : "idle";
+}
+
+const txLabel = computed(() => {
+  const j = tx.value?.job;
+  if (j?.state === "downloading") return t("transcribeDownloading", { percent: j.percent });
+  if (j?.state === "transcribing") return t("transcribeRunning", { percent: j.percent });
+  return t("transcribePreparing");
+});
+
+function hasVoice(m: Manifest): boolean {
+  return m.tracks.some((tr) => (tr.kind === "mic" || tr.kind === "system") && !tr.error);
 }
 
 async function start() {
@@ -388,7 +438,8 @@ const claudePrompt = computed(() => {
   const m = last.value;
   if (!m) return "";
   const name = m.name || recordedAt(m);
-  return isAudioOnly(m) ? t("promptAudio", { name }) : t("promptVideo", { name });
+  const ask = isAudioOnly(m) ? t("promptAudio", { name }) : t("promptVideo", { name });
+  return txState(m.dir) === "done" ? ask + t("promptCaptions") : ask;
 });
 const promptCopied = ref(false);
 async function copyPrompt() {
@@ -424,6 +475,7 @@ onMounted(async () => {
   }
   void resumePending();
   void loadClaude();
+  void pollTranscribe();
 
   timer = window.setInterval(async () => {
     try {
@@ -448,6 +500,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   clearInterval(timer);
+  clearTimeout(txTimer);
   unlisten?.();
 });
 </script>
@@ -557,6 +610,18 @@ onBeforeUnmount(() => {
             <small v-if="cloud.share_url" :title="cloud.share_url">{{ cloud.share_url }}</small>
           </span>
           <button v-if="cloud.share_url" class="ghost" @click="copyLink(cloud.share_url)">{{ linkCopied ? t("copied") : t("copyLink") }}</button>
+        </div>
+        <div v-if="hasVoice(last)" class="cloud-row tx-row" :class="{ done: txState(last.dir) === 'done', failed: txState(last.dir) === 'failed' }">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 10h16M4 14.5h10M4 19h7" /></svg>
+          <span v-if="txState(last.dir) === 'busy'" role="status">
+            {{ txLabel }}
+            <i class="tx-bar"><i :style="{ width: `${tx?.job?.percent ?? 0}%` }" /></i>
+          </span>
+          <span v-else-if="txState(last.dir) === 'done'">{{ t("transcribeDone") }}<small>{{ t("transcribeFiles") }}</small></span>
+          <span v-else-if="txState(last.dir) === 'failed'">{{ t("transcribeFailed") }}<small>{{ native(tx?.job?.error ?? "") }}</small></span>
+          <span v-else>{{ t("transcribeTitle") }}<small>{{ t("transcribeHint") }}{{ tx && !tx.model_ready ? ` ${t("transcribeFirst", { mb: tx.model_mb })}` : "" }}</small></span>
+          <button v-if="txState(last.dir) === 'busy'" class="ghost" @click="api.transcribeCancel()">{{ t("cancel") }}</button>
+          <button v-else-if="txState(last.dir) !== 'done'" class="ghost" :disabled="txBusy || recording" @click="transcribe(last.dir)">{{ txState(last.dir) === "failed" ? t("retry") : t("transcribe") }}</button>
         </div>
         <div class="saved-in" :title="last.dir">{{ t("savedIn") }} <code>{{ last.dir }}</code></div>
         <div class="ask-claude">
@@ -741,12 +806,33 @@ onBeforeUnmount(() => {
       <details class="card">
         <summary>{{ t("recordings") }} <small>{{ recent.length || "" }}</small></summary>
         <div v-if="!recent.length" class="empty">{{ t("noRecordings") }}</div>
-        <button v-for="m in recent" :key="m.id" class="recent" :title="m.dir" @click="api.openFolder(m.dir)">
+        <div v-for="m in recent" :key="m.id" class="recent-row">
+        <button class="recent" :title="m.dir" @click="api.openFolder(m.dir)">
           <svg v-if="isAudioOnly(m)" class="kind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('modeAudio')"><rect x="9" y="2.5" width="6" height="11.5" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5" /></svg>
           <svg v-else class="kind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('modeVideo')"><rect x="2.5" y="6" width="13.5" height="12" rx="2.4" /><path d="m16 10.5 5.5-3v9l-5.5-3" /></svg>
           <span class="recent-main">{{ m.name || recordedAt(m) }}<br /><small>{{ m.name ? `${recordedAt(m)} · ` : "" }}{{ m.tracks.map((tr) => tr.file).join(" · ") }}</small></span>
           <small>{{ formatClock(m.duration_ms) }} · {{ formatSize(totalSize(m)) }}</small>
         </button>
+        <div v-if="hasVoice(m)" class="recent-tx">
+          <template v-if="txState(m.dir) === 'busy'">
+            <small role="status">{{ txLabel }}</small>
+            <button class="link" @click="api.transcribeCancel()">{{ t("cancel") }}</button>
+          </template>
+          <small v-else-if="txState(m.dir) === 'done'" class="good">✓ {{ t("transcribeDone") }}</small>
+          <template v-else>
+            <small v-if="txState(m.dir) === 'failed'" class="bad">{{ native(tx?.job?.error ?? "") }}</small>
+            <button
+              class="link"
+              :disabled="txBusy || recording"
+              :aria-label="t('transcribeRow', { name: m.name || recordedAt(m) })"
+              :title="tx && !tx.model_ready ? t('transcribeFirst', { mb: tx.model_mb }) : t('transcribeTitle')"
+              @click="transcribe(m.dir)"
+            >
+              {{ txState(m.dir) === "failed" ? t("retry") : t("transcribe") }}
+            </button>
+          </template>
+        </div>
+        </div>
       </details>
     </main>
 

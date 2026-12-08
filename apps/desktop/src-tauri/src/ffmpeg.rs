@@ -16,32 +16,33 @@ fn hide_window(cmd: &mut Command) {
     let _ = cmd;
 }
 
-/// Busca ffmpeg: primero el sidecar junto al ejecutable, después el binario
-/// de desarrollo y por último el PATH.
 pub fn locate() -> PathBuf {
     static PATH: OnceLock<PathBuf> = OnceLock::new();
-    PATH.get_or_init(|| {
-        let exe_name = if cfg!(windows) { "ffmpeg.exe" } else { "ffmpeg" };
-        if let Some(dir) = std::env::current_exe()
-            .ok()
-            .and_then(|p| p.parent().map(Path::to_path_buf))
-        {
-            let p = dir.join(exe_name);
-            if p.exists() {
-                return p;
+    PATH.get_or_init(|| sidecar("ffmpeg")).clone()
+}
+
+/// Busca un programa que viene con Dualrec: primero el sidecar junto al
+/// ejecutable, después el binario de desarrollo y por último el PATH.
+pub fn sidecar(name: &str) -> PathBuf {
+    let exe_name = if cfg!(windows) { format!("{name}.exe") } else { name.to_string() };
+    if let Some(dir) = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(Path::to_path_buf))
+    {
+        let p = dir.join(&exe_name);
+        if p.exists() {
+            return p;
+        }
+    }
+    let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("binaries");
+    if let Ok(rd) = std::fs::read_dir(&dev) {
+        for e in rd.flatten() {
+            if e.file_name().to_string_lossy().starts_with(name) {
+                return e.path();
             }
         }
-        let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("binaries");
-        if let Ok(rd) = std::fs::read_dir(&dev) {
-            for e in rd.flatten() {
-                if e.file_name().to_string_lossy().starts_with("ffmpeg") {
-                    return e.path();
-                }
-            }
-        }
-        PathBuf::from(exe_name)
-    })
-    .clone()
+    }
+    PathBuf::from(exe_name)
 }
 
 pub fn available() -> bool {

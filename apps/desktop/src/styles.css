@@ -1156,3 +1156,68 @@ kbd {
   height: 18px;
   color: var(--muted);
 }
+
+.recent-row {
+  border-top: 1px solid var(--line);
+}
+
+.recent-row .recent {
+  border-top: 0;
+}
+
+/* ---------- Transcripción ---------- */
+
+.recent-tx {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 9px 42px;
+  font-size: 12px;
+}
+
+.recent-tx small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-tx .good {
+  color: var(--ok);
+}
+
+.recent-tx .bad {
+  color: var(--rec-2);
+}
+
+.link {
+  padding: 2px 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.link:disabled {
+  opacity: 0.45;
+}
+
+.tx-row small {
+  white-space: normal;
+}
+
+.tx-bar {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.tx-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}

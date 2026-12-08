@@ -1,6 +1,6 @@
 [package]
 name = "dualrec"
-version = "0.1.5"
+version = "0.1.6"
 description = "Grabador de pantalla y cámara en pistas separadas"
 authors = ["MalkaDigital"]
 license = "MIT"
@@ -26,6 +26,7 @@ cpal = "0.18"
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 ureq = { version = "2", features = ["json"] }
 arboard = "3"
+sha2 = "0.10"
 
 [profile.release]
 opt-level = 3

@@ -113,6 +113,18 @@ export interface ClaudeStatus {
   code_command: string;
 }
 
+export interface TranscribeJob {
+  dir: string;
+  state: "downloading" | "preparing" | "transcribing" | "done" | "failed" | "cancelled";
+  percent: number;
+  error: string | null;
+}
+export interface TranscribeStatus {
+  model_ready: boolean;
+  model_mb: number;
+  job: TranscribeJob | null;
+}
+
 export const api = {
   devices: () => invoke<Devices>("get_devices"),
   encoder: () => invoke<string>("get_encoder"),
@@ -131,6 +143,10 @@ export const api = {
   copyText: (text: string) => invoke<boolean>("copy_text", { text }),
   claudeStatus: (dir: string) => invoke<ClaudeStatus>("claude_status", { dir }),
   claudeConnect: (dir: string) => invoke<ClaudeStatus>("claude_connect", { dir }),
+  transcribeStatus: () => invoke<TranscribeStatus>("transcribe_status"),
+  transcribeStart: (dir: string) => invoke<void>("transcribe_start", { dir }),
+  transcribeCancel: () => invoke<void>("transcribe_cancel"),
+  transcribed: (dirs: string[]) => invoke<string[]>("transcribed", { dirs }),
   cloudDefaults: () => invoke<[string, string] | null>("cloud_defaults"),
   cloudCheck: (cloud: CloudConfig) => invoke<string>("cloud_check", { cloud }),
   resumeUploads: (cloud: CloudConfig, dir: string) =>
