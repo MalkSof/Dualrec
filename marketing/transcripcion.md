@@ -1,10 +1,10 @@
 # Promoción: Dualrec ahora transcribe
 
-**Publicar recién cuando la versión 0.1.6 esté para descargar.** Antes de eso, quien entre a la página baja una versión sin el botón Transcribir.
+**Publicar recién cuando la versión 0.1.7 esté para descargar (ya está, desde el 8 de diciembre de 2026).** Antes de eso, quien entre a la página baja una versión sin el botón Transcribir.
 
 - Video: `marketing/reel/dualrec-transcripcion-reel.mp4` (19 s, vertical, con música propia). Se arma con `node render.mjs transcripcion.html`.
 - No publicar en shabat. Si cae viernes a la tarde o sábado, pasarlo al domingo.
-- Cómo medirlo: anotar las descargas de la 0.1.6 antes de publicar y 7 días después.
+- Cómo medirlo: anotar las descargas de la 0.1.7 antes de publicar y 7 días después.
 
 ---
 
