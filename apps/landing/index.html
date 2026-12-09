@@ -388,6 +388,23 @@
           </a>
         </div>
         <p class="fine">Windows puede avisar que el instalador no está firmado: elegí “Más información” y después “Ejecutar de todas formas”.</p>
+        <div class="cmd" id="comando">
+          <p>¿Preferís instalarlo sin ese aviso? Abrí <b>PowerShell</b>, pegá este comando y apretá Enter:</p>
+          <div class="cmd-box">
+            <code id="cmd-text">irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" id="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copiar</button>
+          </div>
+          <p class="fine">Baja el mismo instalador oficial de GitHub, comprueba que el archivo no esté alterado y lo instala. <a href="install.ps1">Ver qué hace el comando</a>.</p>
+          <script>
+            document.getElementById("cmd-copy").addEventListener("click", function () {
+              var b = this;
+              navigator.clipboard.writeText(document.getElementById("cmd-text").textContent).then(function () {
+                b.textContent = "¡Copiado!";
+                setTimeout(function () { b.textContent = "Copiar"; }, 2000);
+              });
+            });
+          </script>
+        </div>
       </section>
 
       <section class="maker" id="malka">

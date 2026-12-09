@@ -516,6 +516,52 @@ kbd {
   justify-content: center;
 }
 
+.cmd {
+  max-width: 640px;
+  margin: 34px auto 0;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.cmd p {
+  margin: 0;
+}
+
+.cmd-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.cmd-box code {
+  flex: 1;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.cmd-box button {
+  flex: none;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
 footer {
   padding: 30px 0 48px;
   border-top: 1px solid var(--line);

@@ -21,6 +21,14 @@
   <img src="apps/landing/assets/grabando.png" width="320" alt="Dualrec grabando, con el tiempo y los botones de pausar y cortar" />
 </p>
 
+**Instalar con un comando** (sin el aviso de Windows por el instalador sin firma): abrí PowerShell y pegá
+
+```powershell
+irm https://dualrec.malkadigital.com/install.ps1 | iex
+```
+
+Baja el instalador oficial del último release, comprueba su huella SHA-256 contra la que publica GitHub y lo instala. El script está en [`apps/landing/install.ps1`](apps/landing/install.ps1).
+
 Grabador estilo Loom que guarda **pantalla, cámara, micrófono y audio del sistema en pistas separadas**, listas para editar. Es la primera pieza de un producto más grande: subir las grabaciones a la nube y consultarlas con IA (ver [Hoja de ruta](#hoja-de-ruta)).
 
 > **Estado: etapas 1 y 2.** La app (Windows) graba y deja una carpeta por grabación con `screen.mp4`, `camera.mp4`, `mic.m4a` y `system.m4a` sincronizados; si se activa la nube, las sube mientras graba y deja un link para compartir con reproductor web. El procesamiento con IA son las etapas siguientes.

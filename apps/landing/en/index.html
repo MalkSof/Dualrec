@@ -356,6 +356,23 @@
           </a>
         </div>
         <p class="fine">Windows may warn that the installer is not signed: choose “More info” and then “Run anyway”.</p>
+        <div class="cmd" id="comando">
+          <p>Rather skip that warning? Open <b>PowerShell</b>, paste this command and press Enter:</p>
+          <div class="cmd-box">
+            <code id="cmd-text">irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" id="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copied the install command">Copy</button>
+          </div>
+          <p class="fine">It downloads the same official installer from GitHub, checks the file has not been tampered with and installs it. <a href="../install.ps1">See what the command does</a>.</p>
+          <script>
+            document.getElementById("cmd-copy").addEventListener("click", function () {
+              var b = this;
+              navigator.clipboard.writeText(document.getElementById("cmd-text").textContent).then(function () {
+                b.textContent = "Copied!";
+                setTimeout(function () { b.textContent = "Copy"; }, 2000);
+              });
+            });
+          </script>
+        </div>
       </section>
 
       <section class="maker" id="malka">

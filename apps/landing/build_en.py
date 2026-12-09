@@ -13,6 +13,15 @@ SITE = "https://dualrec.malkadigital.com/"
 
 # (español, inglés). Se reemplazan en este orden; cada uno tiene que aparecer.
 PAIRS = [
+    # Instalación por comando
+    ("¿Preferís instalarlo sin ese aviso? Abrí <b>PowerShell</b>, pegá este comando y apretá Enter:",
+     "Rather skip that warning? Open <b>PowerShell</b>, paste this command and press Enter:"),
+    ('data-goatcounter-title="Copió el comando de instalación">Copiar</button>',
+     'data-goatcounter-title="Copied the install command">Copy</button>'),
+    ('Baja el mismo instalador oficial de GitHub, comprueba que el archivo no esté alterado y lo instala. <a href="install.ps1">Ver qué hace el comando</a>.',
+     'It downloads the same official installer from GitHub, checks the file has not been tampered with and installs it. <a href="../install.ps1">See what the command does</a>.'),
+    ('b.textContent = "¡Copiado!";', 'b.textContent = "Copied!";'),
+    ('b.textContent = "Copiar"; }', 'b.textContent = "Copy"; }'),
     ('<html lang="es">', '<html lang="en">'),
     ("<title>Dualrec: grabador de pantalla y cámara gratis para Windows</title>",
      "<title>Dualrec: free screen and webcam recorder for Windows</title>"),
