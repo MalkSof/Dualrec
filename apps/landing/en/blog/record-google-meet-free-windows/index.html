@@ -147,13 +147,15 @@
           <p class="post-meta"><time datetime="2026-12-06">December 6, 2026</time> · 3 min read · <a href="../../../blog/grabar-reunion-google-meet-gratis-windows/" hreflang="es" lang="es">Leer en español</a></p>
           <aside class="post-cta">
             <p><strong>Dualrec</strong> is a free recorder for Windows 10 and 11. It saves your screen, camera, microphone and system audio as four synced files.</p>
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Download for Windows
-            </a>
+            <div class="cmd">
+              <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+              <div class="cmd-box">
+                <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+                <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copy</button>
+              </div>
+              <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
             </div>
-            <p class="fine">30 MB installer · no account or sign-up · no watermark · app in English and Spanish</p>
+            <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
           </aside>
           <div class="prose">
 <p>If you have ever looked for the record button in Google Meet and it was not there, that is not a bug: Meet recording is only on some paid Google plans, and even there it is usually limited to the organizer or people in the same organization. On a free personal account, Meet does not record.</p>
@@ -163,7 +165,7 @@
 <p>When you record from your computer, Meet does not show the "recording" notice to the others. Say at the start that you are recording and ask if everyone is fine with it. It is the right thing to do, and in many places recording someone without consent can have legal consequences.</p>
 
 <h2>Step 1: install Dualrec</h2>
-<p><a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">Download Dualrec</a> and install it. It is free, needs no account, adds no watermark and has no time limit, so a two-hour meeting is recorded in full. It runs on Windows 10 and 11.</p>
+<p><a href="../../../en/#comando">Download Dualrec</a> and install it. It is free, needs no account, adds no watermark and has no time limit, so a two-hour meeting is recorded in full. It runs on Windows 10 and 11.</p>
 
 <h2>Step 2: choose what to record</h2>
 <ul>
@@ -225,14 +227,28 @@
       <section class="download">
         <h2>Try Dualrec for free</h2>
         <p class="sub">One recording, four synced files. No sign-up, no watermark and no time limit. For Windows 10 and 11.</p>
+        <div class="cmd">
+          <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+          <div class="cmd-box">
+            <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copy</button>
+          </div>
+          <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
+        </div>
+        <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Download for Windows
-            </a>
           <a class="btn ghost" href="../../../en/">Learn more about Dualrec</a>
         </div>
-        <p class="fine">Windows may warn that the installer is not signed: choose “More info” and then “Run anyway”.</p>
+        <script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {
+            b.addEventListener("click", function () {
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+                b.textContent = "Copied!";
+                setTimeout(function () { b.textContent = "Copy"; }, 2000);
+              });
+            });
+          });
+        </script>
       </section>
 
       <section class="maker" id="malka">

@@ -147,13 +147,15 @@
           <p class="post-meta"><time datetime="2026-11-22">22 de noviembre de 2026</time> · 5 min de lectura · <a href="../../en/blog/record-screen-and-webcam-separately-windows/" hreflang="en" lang="en">Read this in English</a></p>
           <aside class="post-cta">
             <p><strong>Dualrec</strong> es un grabador gratuito para Windows 10 y 11: guarda pantalla, cámara, micrófono y audio del sistema en cuatro archivos sincronizados.</p>
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Descargar para Windows
-            </a>
+            <div class="cmd">
+              <p class="cmd-title"><b>Instalalo en segundos</b> con un comando:</p>
+              <div class="cmd-box">
+                <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+                <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copiar</button>
+              </div>
+              <p class="cmd-how">Tocá la tecla <b>Windows</b>, escribí <b>PowerShell</b> y abrilo. Pegá el comando y apretá Enter: se instala y se abre solo, sin avisos de Windows.</p>
             </div>
-            <p class="fine">Instalador de 30 MB · sin cuenta ni registro · sin marca de agua</p>
+            <p class="alt-dl">¿Sin PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Bajá el instalador</a> (Windows va a avisar que no está firmado: “Más información” → “Ejecutar de todas formas”).</p>
           </aside>
           <div class="prose">
 <p>Si alguna vez grabaste un tutorial con tu cara en una esquina, conocés el problema: al terminar tenés un solo video y la cámara quedó pegada donde estaba. Si tapa un botón, si querías verte en grande durante la presentación o si necesitás una versión vertical para redes, no queda mucho por hacer salvo grabar de nuevo.</p>
@@ -180,7 +182,7 @@
 
 <h2>Paso a paso con Dualrec</h2>
 <ol>
-  <li><strong>Descargá e instalá.</strong> Bajá el <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">instalador para Windows</a> (unos 30 MB). Todavía no está firmado, así que Windows puede mostrar el aviso de SmartScreen: elegí “Más información” y después “Ejecutar de todas formas”.</li>
+  <li><strong>Descargá e instalá.</strong> Bajá el <a href="../../#comando">instalador para Windows</a> (unos 30 MB). Todavía no está firmado, así que Windows puede mostrar el aviso de SmartScreen: elegí “Más información” y después “Ejecutar de todas formas”.</li>
   <li><strong>Elegí qué pantalla grabar.</strong> Puede ser una pantalla entera o una sola ventana. La vista previa en vivo te muestra lo que se va a grabar, así confirmás que elegiste bien antes de empezar.</li>
   <li><strong>Prendé las fuentes que necesites.</strong> Cámara, micrófono y audio del sistema se prenden o se apagan por separado. Si no querés grabar el sonido de la computadora, lo dejás apagado y listo.</li>
   <li><strong>Acomodá la burbuja de cámara.</strong> Es una ventanita flotante para verte mientras grabás. Arrastrala a donde no moleste: no sale en <code>screen.mp4</code>, así que no importa si tapa algo.</li>
@@ -249,14 +251,28 @@
       <section class="download">
         <h2>Probá Dualrec gratis</h2>
         <p class="sub">Una grabación, cuatro archivos sincronizados. Sin registro, sin marca de agua y sin límite de tiempo. Para Windows 10 y 11.</p>
+        <div class="cmd">
+          <p class="cmd-title"><b>Instalalo en segundos</b> con un comando:</p>
+          <div class="cmd-box">
+            <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copiar</button>
+          </div>
+          <p class="cmd-how">Tocá la tecla <b>Windows</b>, escribí <b>PowerShell</b> y abrilo. Pegá el comando y apretá Enter: se instala y se abre solo, sin avisos de Windows.</p>
+        </div>
+        <p class="alt-dl">¿Sin PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Bajá el instalador</a> (Windows va a avisar que no está firmado: “Más información” → “Ejecutar de todas formas”).</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Descargar para Windows
-            </a>
           <a class="btn ghost" href="../../">Conocer Dualrec</a>
         </div>
-        <p class="fine">Windows puede avisar que el instalador no está firmado: elegí “Más información” y después “Ejecutar de todas formas”.</p>
+        <script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {
+            b.addEventListener("click", function () {
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+                b.textContent = "¡Copiado!";
+                setTimeout(function () { b.textContent = "Copiar"; }, 2000);
+              });
+            });
+          });
+        </script>
       </section>
 
       <section class="maker" id="malka">

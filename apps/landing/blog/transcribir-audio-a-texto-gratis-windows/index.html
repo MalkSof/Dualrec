@@ -147,13 +147,15 @@
           <p class="post-meta"><time datetime="2026-12-08">8 de diciembre de 2026</time> · 4 min de lectura · <a href="../../en/blog/transcribe-recording-free-offline-windows/" hreflang="en" lang="en">Read this in English</a></p>
           <aside class="post-cta">
             <p><strong>Dualrec</strong> es un grabador gratuito para Windows 10 y 11: guarda pantalla, cámara, micrófono y audio del sistema en cuatro archivos sincronizados.</p>
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Descargar para Windows
-            </a>
+            <div class="cmd">
+              <p class="cmd-title"><b>Instalalo en segundos</b> con un comando:</p>
+              <div class="cmd-box">
+                <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+                <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copiar</button>
+              </div>
+              <p class="cmd-how">Tocá la tecla <b>Windows</b>, escribí <b>PowerShell</b> y abrilo. Pegá el comando y apretá Enter: se instala y se abre solo, sin avisos de Windows.</p>
             </div>
-            <p class="fine">Instalador de 30 MB · sin cuenta ni registro · sin marca de agua</p>
+            <p class="alt-dl">¿Sin PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Bajá el instalador</a> (Windows va a avisar que no está firmado: “Más información” → “Ejecutar de todas formas”).</p>
           </aside>
           <div class="prose">
 <p>Transcribir a mano es lento: escuchás, pausás, escribís y volvés atrás. Muchos servicios lo hacen por vos, pero suelen pedirte que subas el audio, que crees una cuenta o que pagues a partir de cierta cantidad de minutos.</p>
@@ -169,7 +171,7 @@
 
 <h2>Cómo transcribir, paso a paso</h2>
 <ol>
-  <li><strong>Instalá Dualrec.</strong> <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">Descargá el instalador</a> para Windows 10 u 11. Si ya lo tenías, instalá la versión nueva encima. Windows puede mostrar un aviso porque el instalador todavía no está firmado.</li>
+  <li><strong>Instalá Dualrec.</strong> <a href="../../#comando">Descargá el instalador</a> para Windows 10 u 11. Si ya lo tenías, instalá la versión nueva encima. Windows puede mostrar un aviso porque el instalador todavía no está firmado.</li>
   <li><strong>Grabá.</strong> Elegí el micrófono y apretá <strong>Grabar</strong>, o <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>. Podés grabar pantalla y cámara, o usar el modo <strong>Solo audio</strong> si únicamente necesitás la voz.</li>
   <li><strong>Cortá y tocá Transcribir.</strong> El botón aparece al terminar y también en cada una de tus grabaciones recientes.</li>
   <li><strong>Esperá a que termine.</strong> La primera vez descarga el modelo de voz, que pesa 190 MB. Una barra muestra el avance y podés cancelar cuando quieras.</li>
@@ -249,14 +251,28 @@
       <section class="download">
         <h2>Probá Dualrec gratis</h2>
         <p class="sub">Una grabación, cuatro archivos sincronizados. Sin registro, sin marca de agua y sin límite de tiempo. Para Windows 10 y 11.</p>
+        <div class="cmd">
+          <p class="cmd-title"><b>Instalalo en segundos</b> con un comando:</p>
+          <div class="cmd-box">
+            <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copiar</button>
+          </div>
+          <p class="cmd-how">Tocá la tecla <b>Windows</b>, escribí <b>PowerShell</b> y abrilo. Pegá el comando y apretá Enter: se instala y se abre solo, sin avisos de Windows.</p>
+        </div>
+        <p class="alt-dl">¿Sin PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Bajá el instalador</a> (Windows va a avisar que no está firmado: “Más información” → “Ejecutar de todas formas”).</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Descargar para Windows
-            </a>
           <a class="btn ghost" href="../../">Conocer Dualrec</a>
         </div>
-        <p class="fine">Windows puede avisar que el instalador no está firmado: elegí “Más información” y después “Ejecutar de todas formas”.</p>
+        <script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {
+            b.addEventListener("click", function () {
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+                b.textContent = "¡Copiado!";
+                setTimeout(function () { b.textContent = "Copiar"; }, 2000);
+              });
+            });
+          });
+        </script>
       </section>
 
       <section class="maker" id="malka">

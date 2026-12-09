@@ -582,13 +582,28 @@ kbd {
   margin-top: 16px;
 }
 
-.cmd-or {
-  margin: 26px 0 0;
+.alt-dl {
+  max-width: 600px;
+  margin: 14px 0 0;
+  font-size: 14px;
   color: var(--muted);
 }
 
-.download .cmd-or + .cta {
-  margin-top: 12px;
+.alt-dl a,
+.fine a {
+  color: var(--text);
+}
+
+.download .alt-dl {
+  margin: 16px auto 0;
+}
+
+nav a.link.install {
+  color: #fff;
+  font-weight: 650;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rec-2), var(--rec));
 }
 
 footer {

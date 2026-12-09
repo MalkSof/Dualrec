@@ -125,11 +125,13 @@ T = {
         "updated": "Actualizada el {d}",
         "faq": "Preguntas frecuentes",
         "cta_text": "<strong>Dualrec</strong> es un grabador gratuito para Windows 10 y 11: guarda pantalla, cámara, micrófono y audio del sistema en cuatro archivos sincronizados.",
-        "download": "Descargar para Windows",
-        "cta_fine": "Instalador de 30 MB · sin cuenta ni registro · sin marca de agua",
+        "cmd_title": "<b>Instalalo en segundos</b> con un comando:",
+        "cmd_copy": "Copiar",
+        "cmd_copied": "¡Copiado!",
+        "cmd_how": "Tocá la tecla <b>Windows</b>, escribí <b>PowerShell</b> y abrilo. Pegá el comando y apretá Enter: se instala y se abre solo, sin avisos de Windows.",
+        "alt_dl": "¿Sin PowerShell? <a href=\"{url}\" data-goatcounter-click=\"descarga\" data-goatcounter-title=\"Descarga del instalador\">Bajá el instalador</a> (Windows va a avisar que no está firmado: “Más información” → “Ejecutar de todas formas”).",
         "end_h2": "Probá Dualrec gratis",
         "end_sub": "Una grabación, cuatro archivos sincronizados. Sin registro, sin marca de agua y sin límite de tiempo. Para Windows 10 y 11.",
-        "end_fine": "Windows puede avisar que el instalador no está firmado: elegí “Más información” y después “Ejecutar de todas formas”.",
         "see_home": "Conocer Dualrec",
         "more": "Más notas del blog",
         "all_posts": "Ver todas las notas",
@@ -162,11 +164,13 @@ T = {
         "updated": "Updated {d}",
         "faq": "Frequently asked questions",
         "cta_text": "<strong>Dualrec</strong> is a free recorder for Windows 10 and 11. It saves your screen, camera, microphone and system audio as four synced files.",
-        "download": "Download for Windows",
-        "cta_fine": "30 MB installer · no account or sign-up · no watermark · app in English and Spanish",
+        "cmd_title": "<b>Install it in seconds</b> with one command:",
+        "cmd_copy": "Copy",
+        "cmd_copied": "Copied!",
+        "cmd_how": "Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.",
+        "alt_dl": "No PowerShell? <a href=\"{url}\" data-goatcounter-click=\"descarga\" data-goatcounter-title=\"Descarga del instalador\">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).",
         "end_h2": "Try Dualrec for free",
         "end_sub": "One recording, four synced files. No sign-up, no watermark and no time limit. For Windows 10 and 11.",
-        "end_fine": "Windows may warn that the installer is not signed: choose “More info” and then “Run anyway”.",
         "see_home": "Learn more about Dualrec",
         "more": "More from the blog",
         "all_posts": "See all posts",
@@ -181,7 +185,6 @@ T = {
     },
 }
 
-ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5" /></svg>'
 
 
@@ -310,7 +313,7 @@ def expand(post, posts):
         if name == "blog" and not arg:
             return rel(here, T[lang]["blog"])
         if name == "download" and not arg:
-            return DOWNLOAD
+            return rel(here, T[lang]["home"]) + "#comando"
         if name == "repo" and not arg:
             return REPO
         raise BuildError(f"posts/{post['key']}.{lang}.html: comodín desconocido {m.group(0)}")
@@ -388,11 +391,35 @@ def nav(lang, here, alt_path):
 """
 
 
-def download_button(lang):
-    return f"""<a class="btn primary" href="{DOWNLOAD}">
-              {ICON_DOWNLOAD}
-              {T[lang]['download']}
-            </a>"""
+INSTALL_CMD = "irm https://dualrec.malkadigital.com/install.ps1 | iex"
+
+
+def install_box(lang, ind):
+    """Caja con el comando de PowerShell (la forma principal de instalar) y el instalador como alternativa."""
+    t = T[lang]
+    return f"""<div class="cmd">
+{ind}  <p class="cmd-title">{t['cmd_title']}</p>
+{ind}  <div class="cmd-box">
+{ind}    <code>{INSTALL_CMD}</code>
+{ind}    <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">{t['cmd_copy']}</button>
+{ind}  </div>
+{ind}  <p class="cmd-how">{t['cmd_how']}</p>
+{ind}</div>
+{ind}<p class="alt-dl">{t['alt_dl'].format(url=DOWNLOAD)}</p>"""
+
+
+def copy_script(lang):
+    t = T[lang]
+    return f"""<script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {{
+            b.addEventListener("click", function () {{
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {{
+                b.textContent = "{t['cmd_copied']}";
+                setTimeout(function () {{ b.textContent = "{t['cmd_copy']}"; }}, 2000);
+              }});
+            }});
+          }});
+        </script>"""
 
 
 def card(lang, here, post, heading):
@@ -412,11 +439,11 @@ def tail(lang, here):
     return f"""      <section class="download">
         <h2>{t['end_h2']}</h2>
         <p class="sub">{t['end_sub']}</p>
+        {install_box(lang, "        ")}
         <div class="cta">
-          {download_button(lang)}
           <a class="btn ghost" href="{rel(here, t['home'])}">{t['see_home']}</a>
         </div>
-        <p class="fine">{t['end_fine']}</p>
+        {copy_script(lang)}
       </section>
 
       <section class="maker" id="malka">
@@ -515,10 +542,7 @@ def render_post(post, alt, others):
           <p class="post-meta">{meta_line}</p>
           <aside class="post-cta">
             <p>{t['cta_text']}</p>
-            <div class="cta">
-              {download_button(lang)}
-            </div>
-            <p class="fine">{t['cta_fine']}</p>
+            {install_box(lang, "            ")}
           </aside>
           <div class="prose">
 {post['body']}

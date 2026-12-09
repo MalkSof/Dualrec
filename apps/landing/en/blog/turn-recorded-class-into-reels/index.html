@@ -148,13 +148,15 @@
           <p class="post-meta"><time datetime="2026-12-03">December 3, 2026</time> · 5 min read · Updated December 8, 2026 · <a href="../../../blog/convertir-clase-grabada-en-reels/" hreflang="es" lang="es">Leer en español</a></p>
           <aside class="post-cta">
             <p><strong>Dualrec</strong> is a free recorder for Windows 10 and 11. It saves your screen, camera, microphone and system audio as four synced files.</p>
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Download for Windows
-            </a>
+            <div class="cmd">
+              <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+              <div class="cmd-box">
+                <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+                <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copy</button>
+              </div>
+              <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
             </div>
-            <p class="fine">30 MB installer · no account or sign-up · no watermark · app in English and Spanish</p>
+            <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
           </aside>
           <div class="prose">
 <p>A one-hour class almost always has five to ten moments that stand on their own: a common mistake, an example with numbers, the answer to a good question. Those 30 to 60 second pieces are the reels that bring in new students. The problem is that finding them, cutting them and captioning them takes hours.</p>
@@ -165,7 +167,7 @@
 
 <h2>Step 1: record the class with Dualrec</h2>
 <ol>
-  <li><a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">Download Dualrec</a> and install it. It runs on Windows 10 and 11, with no account.</li>
+  <li><a href="../../../en/#comando">Download Dualrec</a> and install it. It runs on Windows 10 and 11, with no account.</li>
   <li>Pick the screen, the camera and the microphone. If the class runs on Zoom or Meet, turn on system audio too so students' questions are heard. More detail in <a href="../../../en/blog/record-google-meet-free-windows/">how to record a Google Meet call</a>.</li>
   <li>Press <strong>Record</strong>, or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>. <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> pauses during breaks.</li>
   <li>When you finish, press <strong>Stop</strong> and give it a name you will recognize, such as "Class 3: funnels".</li>
@@ -252,14 +254,28 @@
       <section class="download">
         <h2>Try Dualrec for free</h2>
         <p class="sub">One recording, four synced files. No sign-up, no watermark and no time limit. For Windows 10 and 11.</p>
+        <div class="cmd">
+          <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+          <div class="cmd-box">
+            <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copy</button>
+          </div>
+          <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
+        </div>
+        <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Download for Windows
-            </a>
           <a class="btn ghost" href="../../../en/">Learn more about Dualrec</a>
         </div>
-        <p class="fine">Windows may warn that the installer is not signed: choose “More info” and then “Run anyway”.</p>
+        <script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {
+            b.addEventListener("click", function () {
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+                b.textContent = "Copied!";
+                setTimeout(function () { b.textContent = "Copy"; }, 2000);
+              });
+            });
+          });
+        </script>
       </section>
 
       <section class="maker" id="malka">

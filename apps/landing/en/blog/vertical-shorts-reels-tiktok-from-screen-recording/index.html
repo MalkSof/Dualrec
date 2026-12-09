@@ -147,13 +147,15 @@
           <p class="post-meta"><time datetime="2026-11-22">November 22, 2026</time> · 5 min read · <a href="../../../blog/reels-shorts-tiktok-desde-grabacion-de-pantalla/" hreflang="es" lang="es">Leer en español</a></p>
           <aside class="post-cta">
             <p><strong>Dualrec</strong> is a free recorder for Windows 10 and 11. It saves your screen, camera, microphone and system audio as four synced files.</p>
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Download for Windows
-            </a>
+            <div class="cmd">
+              <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+              <div class="cmd-box">
+                <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+                <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copy</button>
+              </div>
+              <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
             </div>
-            <p class="fine">30 MB installer · no account or sign-up · no watermark · app in English and Spanish</p>
+            <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
           </aside>
           <div class="prose">
 <p>Your monitor is wide and a phone is tall. That is why a tutorial recorded on the desktop cannot go straight to YouTube Shorts, Instagram Reels or TikTok: either it ends up tiny between two black bars, or you crop it and lose half the picture. And if the webcam was burned into a corner, the crop will probably take it out.</p>
@@ -254,14 +256,28 @@
       <section class="download">
         <h2>Try Dualrec for free</h2>
         <p class="sub">One recording, four synced files. No sign-up, no watermark and no time limit. For Windows 10 and 11.</p>
+        <div class="cmd">
+          <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+          <div class="cmd-box">
+            <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copió el comando de instalación">Copy</button>
+          </div>
+          <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
+        </div>
+        <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-              Download for Windows
-            </a>
           <a class="btn ghost" href="../../../en/">Learn more about Dualrec</a>
         </div>
-        <p class="fine">Windows may warn that the installer is not signed: choose “More info” and then “Run anyway”.</p>
+        <script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {
+            b.addEventListener("click", function () {
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+                b.textContent = "Copied!";
+                setTimeout(function () { b.textContent = "Copy"; }, 2000);
+              });
+            });
+          });
+        </script>
       </section>
 
       <section class="maker" id="malka">
