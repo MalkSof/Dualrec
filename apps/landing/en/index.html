@@ -116,8 +116,16 @@
             Dualrec records screen, camera, microphone and system audio as four synced
             files. Edit each one however you like, with no camera burned on top of the video.
           </p>
+          <div class="cmd" id="comando">
+            <p class="cmd-title"><b>Install it in seconds</b> with one command:</p>
+            <div class="cmd-box">
+              <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+              <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copied the install command">Copy</button>
+            </div>
+            <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
+          </div>
           <div class="cta">
-            <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">
+            <a class="btn ghost" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
               Download for Windows
             </a>
@@ -349,30 +357,32 @@
       <section class="download">
         <h2>Try it now</h2>
         <p class="sub">Free, no sign-up. For Windows 10 and 11.</p>
+        <div class="cmd">
+          <p class="cmd-title">Paste this into <b>PowerShell</b>:</p>
+          <div class="cmd-box">
+            <code>irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
+            <button type="button" class="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copied the install command">Copy</button>
+          </div>
+          <p class="cmd-how">Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings.</p>
+        </div>
+        <p class="cmd-or">Prefer the regular installer?</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">
+          <a class="btn ghost" href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
             Download for Windows
           </a>
         </div>
         <p class="fine">Windows may warn that the installer is not signed: choose “More info” and then “Run anyway”.</p>
-        <div class="cmd" id="comando">
-          <p>Rather skip that warning? Open <b>PowerShell</b>, paste this command and press Enter:</p>
-          <div class="cmd-box">
-            <code id="cmd-text">irm https://dualrec.malkadigital.com/install.ps1 | iex</code>
-            <button type="button" id="cmd-copy" data-goatcounter-click="comando" data-goatcounter-title="Copied the install command">Copy</button>
-          </div>
-          <p class="fine">It downloads the same official installer from GitHub, checks the file has not been tampered with and installs it. <a href="../install.ps1">See what the command does</a>.</p>
-          <script>
-            document.getElementById("cmd-copy").addEventListener("click", function () {
-              var b = this;
-              navigator.clipboard.writeText(document.getElementById("cmd-text").textContent).then(function () {
+        <script>
+          document.querySelectorAll(".cmd-copy").forEach(function (b) {
+            b.addEventListener("click", function () {
+              navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
                 b.textContent = "Copied!";
                 setTimeout(function () { b.textContent = "Copy"; }, 2000);
               });
             });
-          </script>
-        </div>
+          });
+        </script>
       </section>
 
       <section class="maker" id="malka">

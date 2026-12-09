@@ -14,12 +14,13 @@ SITE = "https://dualrec.malkadigital.com/"
 # (español, inglés). Se reemplazan en este orden; cada uno tiene que aparecer.
 PAIRS = [
     # Instalación por comando
-    ("¿Preferís instalarlo sin ese aviso? Abrí <b>PowerShell</b>, pegá este comando y apretá Enter:",
-     "Rather skip that warning? Open <b>PowerShell</b>, paste this command and press Enter:"),
+    ("<b>Instalalo en segundos</b> con un comando:", "<b>Install it in seconds</b> with one command:"),
+    ("Pegá esto en <b>PowerShell</b>:", "Paste this into <b>PowerShell</b>:"),
     ('data-goatcounter-title="Copió el comando de instalación">Copiar</button>',
      'data-goatcounter-title="Copied the install command">Copy</button>'),
-    ('Baja el mismo instalador oficial de GitHub, comprueba que el archivo no esté alterado y lo instala. <a href="install.ps1">Ver qué hace el comando</a>.',
-     'It downloads the same official installer from GitHub, checks the file has not been tampered with and installs it. <a href="../install.ps1">See what the command does</a>.'),
+    ("Tocá la tecla <b>Windows</b>, escribí <b>PowerShell</b> y abrilo. Pegá el comando y apretá Enter: se instala y se abre solo, sin avisos de Windows.",
+     "Press the <b>Windows</b> key, type <b>PowerShell</b> and open it. Paste the command and press Enter: it installs and opens by itself, with no Windows warnings."),
+    ("¿Preferís el instalador de siempre?", "Prefer the regular installer?"),
     ('b.textContent = "¡Copiado!";', 'b.textContent = "Copied!";'),
     ('b.textContent = "Copiar"; }', 'b.textContent = "Copy"; }'),
     ('<html lang="es">', '<html lang="en">'),
