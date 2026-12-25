@@ -77,7 +77,7 @@ PAIRS = [
     # Rutas: la versión en inglés vive en /en/
     ('href="assets/', 'href="../assets/'),
     ('src="assets/', 'src="../assets/'),
-    ('<a class="link lang" href="en/" hreflang="en" lang="en">English</a>', '<a class="link lang" href="../" hreflang="es" lang="es">Español</a>'),
+    ('<a class="link lang keep" href="en/" hreflang="en" lang="en">English</a>', '<a class="link lang keep" href="../" hreflang="es" lang="es">Español</a>'),
     # Blog: los enlaces href="blog/" y href="blog/feed.xml" son relativos y no se tocan,
     # así que en /en/ apuntan solos a /en/blog/ (el blog en inglés lo genera build_blog.py).
     ('title="Blog de Dualrec"', 'title="Dualrec blog"'),
@@ -91,7 +91,21 @@ PAIRS = [
     ("<h1>Grabá tu pantalla y tu cámara <em>por separado</em>.</h1>", "<h1>Record your screen and webcam <em>as separate files</em>.</h1>"),
     ("Dualrec graba pantalla, cámara, micrófono y audio del sistema en cuatro archivos", "Dualrec records screen, camera, microphone and system audio as four synced"),
     ("sincronizados. Editás cada uno como quieras, sin la cámara pegada encima del video.", "files. Edit each one however you like, with no camera burned on top of the video."),
-    ("Dualrec después de grabar: lista los archivos screen.mp4, camera.mp4, mic.m4a y system.m4a de la grabación", "Dualrec after a recording: it lists the files screen.mp4, camera.mp4, mic.m4a and system.m4a"),
+    # Mini editor de la portada
+    ("Probá cómo se acomoda la cámara", "Try where the camera goes"),
+    (">Burbuja</button>", ">Bubble</button>"),
+    (">Reel vertical</button>", ">Vertical Reel</button>"),
+    (">Sin cámara</button>", ">No camera</button>"),
+    ("Arrastrá la cámara: es un archivo aparte, así que la ponés donde quieras después de grabar.",
+     "Drag the camera: it is its own file, so you put it wherever you want after recording."),
+    ("// Mini editor de la portada: cambia el formato y deja arrastrar la cámara.", "// Hero mini editor: switches the layout and lets you drag the camera."),
+    # Barra flotante
+    ("Siempre sabés cuánto vas", "Always know how long you have been recording"),
+    ("Mientras grabás, una barra chica queda por encima de todo con el tiempo, la pausa y el corte. La ves aunque Dualrec esté minimizado, y no aparece en el video.",
+     "While you record, a small bar stays on top of everything with the time, pause and stop. You see it even with Dualrec minimized, and it does not show up in the video."),
+    ("Si el micrófono no capta nada, te avisa en el momento y no cuando ya terminaste la clase.",
+     "If the microphone is not picking anything up, it tells you right then, not after you finish the class."),
+    ("<small>Clase 3</small>", "<small>Lesson 3</small>"),
     # Pistas
     ("Una grabación, cuatro archivos", "One recording, four files"),
     ("Cada fuente se guarda en su propio archivo, en una carpeta por grabación. Todos arrancan en", "Each source is saved to its own file, in one folder per recording. They all start at"),
@@ -101,7 +115,6 @@ PAIRS = [
     ("Tu cámara a resolución completa, para ubicarla y recortarla donde quieras.", "Your camera at full resolution, to place and crop wherever you want."),
     ("Tu voz sola, para limpiarla o subirle el volumen sin tocar el resto.", "Your voice on its own, to clean it up or boost it without touching the rest."),
     ("Lo que suena en la computadora, separado del micrófono.", "Whatever plays on the computer, separate from the microphone."),
-    ("Así quedan en tu editor: mismas marcas de inicio y de fin.", "This is how they land in your editor: same start and end marks."),
     # Para qué sirve
     ("Para qué sirve", "What people use it for"),
     ("<h3>Tutoriales y cursos</h3>", "<h3>Tutorials and courses</h3>"),
@@ -114,7 +127,6 @@ PAIRS = [
     ("Tu voz y el sonido de la computadora van en archivos distintos: le bajás el volumen a uno sin arruinar el otro.", "Your voice and the computer sound are separate files: lower one without ruining the other."),
     # Claude / IA
     ('<a class="link" href="#ia">IA</a>', '<a class="link" href="#ia">AI</a>'),
-    ("Nuevo en la versión 0.1.2", "New in version 0.1.2"),
     ("<h2>Pedile el video a Claude</h2>", "<h2>Ask Claude for the video</h2>"),
     ("Dualrec trae un conector MCP para Claude. Como cada fuente está en su archivo, la IA arma el video por vos: le escribís qué querés y exporta el MP4 en tu computadora.",
      "Dualrec ships with an MCP connector for Claude. Because each source is its own file, the AI builds the video for you: write what you want and it exports the MP4 on your computer."),
@@ -154,9 +166,9 @@ PAIRS = [
     ("<h2>Cómo se usa</h2>", "<h2>How it works</h2>"),
     ("<b>Elegí qué grabar</b><span>Pantalla o ventana, cámara, micrófono y audio del sistema. Cada uno se prende o se apaga por separado.</span>",
      "<b>Pick what to record</b><span>Screen or window, camera, microphone and system audio. Each one turns on or off on its own.</span>"),
-    ("<b>Apretá Grabar</b><span>O usá el atajo. Podés pausar las veces que quieras.</span>", "<b>Press Record</b><span>Or use the shortcut. Pause as many times as you want.</span>"),
     ("<b>Cortá y abrí la carpeta</b><span>Los archivos quedan en <code>Videos\\Dualrec</code>, una carpeta por grabación, listos para tu editor.</span>",
      "<b>Stop and open the folder</b><span>The files are in <code>Videos\\Dualrec</code>, one folder per recording, ready for your editor.</span>"),
+    ("<b>Apretá Grabar</b><span>Una cuenta regresiva te da tiempo para acomodarte. Podés pausar las veces que quieras.</span>", "<b>Press Record</b><span>A countdown gives you time to get ready. Pause as many times as you want.</span>"),
     ("Dualrec grabando: indicador REC con el tiempo y botones de pausar y cortar", "Dualrec while recording: REC indicator with the elapsed time and pause and stop buttons"),
     # Lista de espera
     ("<!-- Lista de espera. Queda oculta hasta que data-action y data-field apunten a un formulario. -->", "<!-- Waitlist. Hidden until data-action and data-field point to a form. -->"),

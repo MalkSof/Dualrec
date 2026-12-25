@@ -2,31 +2,45 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dualrec.malkadigital.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dualrec.malkadigital.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dualrec.malkadigital.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dualrec.malkadigital.com/en/" />
   </url>
   <url>
     <loc>https://dualrec.malkadigital.com/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dualrec.malkadigital.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dualrec.malkadigital.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dualrec.malkadigital.com/en/" />
   </url>
   <url>
     <loc>https://dualrec.malkadigital.com/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dualrec.malkadigital.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dualrec.malkadigital.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dualrec.malkadigital.com/en/blog/" />
   </url>
   <url>
     <loc>https://dualrec.malkadigital.com/en/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dualrec.malkadigital.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dualrec.malkadigital.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dualrec.malkadigital.com/en/blog/" />
+  </url>
+  <url>
+    <loc>https://dualrec.malkadigital.com/blog/loom-gratis-limites/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dualrec.malkadigital.com/blog/loom-gratis-limites/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dualrec.malkadigital.com/en/blog/is-loom-free-plan-limits/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dualrec.malkadigital.com/en/blog/is-loom-free-plan-limits/" />
+  </url>
+  <url>
+    <loc>https://dualrec.malkadigital.com/en/blog/is-loom-free-plan-limits/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dualrec.malkadigital.com/blog/loom-gratis-limites/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dualrec.malkadigital.com/en/blog/is-loom-free-plan-limits/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dualrec.malkadigital.com/en/blog/is-loom-free-plan-limits/" />
   </url>
   <url>
     <loc>https://dualrec.malkadigital.com/blog/transcribir-audio-a-texto-gratis-windows/</loc>

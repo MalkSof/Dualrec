@@ -32,7 +32,7 @@
         "description": "Screen and webcam recorder that saves screen, camera, microphone and system audio as separate, synced files.",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "0.1.7",
+        "softwareVersion": "0.1.8",
         "inLanguage": "en",
         "url": "https://dualrec.malkadigital.com/en/",
         "downloadUrl": "https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe",
@@ -87,6 +87,7 @@
     </script>
     <link rel="alternate" type="application/rss+xml" title="Dualrec blog" href="blog/feed.xml" />
     <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+    <link rel="preload" href="../assets/onest.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/site.css" />
     <!-- Contador de visitas sin cookies (GoatCounter) -->
     <script data-goatcounter="https://duelrec.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -106,7 +107,7 @@
         <a class="link" href="#preguntas">FAQ</a>
         <a class="link" href="blog/">Blog</a>
         <a class="link" href="https://github.com/MalkSof/Dualrec">GitHub</a>
-        <a class="link lang" href="../" hreflang="es" lang="es">Español</a>
+        <a class="link lang keep" href="../" hreflang="es" lang="es">Español</a>
       </nav>
 
       <header class="hero">
@@ -128,10 +129,88 @@
           <p class="alt-dl">No PowerShell? <a href="https://github.com/MalkSof/Dualrec/releases/latest/download/Dualrec-setup.exe" data-goatcounter-click="descarga" data-goatcounter-title="Descarga del instalador">Download the installer</a> (Windows will warn that it isn't signed: “More info” → “Run anyway”).</p>
           <p class="fine">Free · no account or sign-up · recordings stay on your computer · app in English and Spanish · <a href="https://github.com/MalkSof/Dualrec">open source</a></p>
         </div>
-        <div class="shot">
-          <img src="../assets/app.png" width="568" height="997" fetchpriority="high" alt="Dualrec after a recording: it lists the files screen.mp4, camera.mp4, mic.m4a and system.m4a" />
+        <div class="studio" id="studio" data-view="burbuja">
+          <div class="studio-stage">
+            <div class="studio-frame">
+              <div class="studio-screen">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="640" height="360" fill="#e9edf6" />
+                  <rect width="132" height="360" fill="#1d2540" />
+                  <rect x="20" y="24" width="60" height="12" rx="6" fill="#fff" />
+                  <g fill="#46527a"><rect x="20" y="66" width="88" height="10" rx="5" /><rect x="20" y="94" width="72" height="10" rx="5" /><rect x="20" y="122" width="82" height="10" rx="5" /><rect x="20" y="150" width="60" height="10" rx="5" /></g>
+                  <rect x="160" y="26" width="170" height="16" rx="8" fill="#1d2540" />
+                  <g fill="#fff"><rect x="160" y="62" width="142" height="70" rx="10" /><rect x="318" y="62" width="142" height="70" rx="10" /><rect x="476" y="62" width="142" height="70" rx="10" /><rect x="160" y="148" width="458" height="190" rx="10" /></g>
+                  <g fill="#aab4cf"><rect x="176" y="78" width="56" height="8" rx="4" /><rect x="334" y="78" width="64" height="8" rx="4" /><rect x="492" y="78" width="48" height="8" rx="4" /></g>
+                  <g fill="#1d2540"><rect x="176" y="98" width="84" height="18" rx="5" /><rect x="334" y="98" width="68" height="18" rx="5" /><rect x="492" y="98" width="92" height="18" rx="5" /></g>
+                  <g stroke="#e3e8f3" stroke-width="2"><path d="M180 196h418M180 240h418M180 284h418" /></g>
+                  <path d="M180 306 242 268 304 282 366 222 428 238 490 188 598 172V322H180Z" fill="#6f7dff" opacity=".18" />
+                  <path d="M180 306 242 268 304 282 366 222 428 238 490 188 598 172" fill="none" stroke="#5a69f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="490" cy="188" r="8" fill="#fff" stroke="#5a69f5" stroke-width="5" />
+                </svg>
+              </div>
+              <div class="studio-cam">
+                <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="200" height="200" fill="#f4b6a0" />
+                  <rect x="132" width="68" height="200" fill="#eea48c" />
+                  <rect x="146" y="26" width="38" height="50" rx="4" fill="#fbe6d8" />
+                  <path d="M18 200c2-46 32-62 82-62s80 16 82 62Z" fill="#2c5cc5" />
+                  <path d="M84 118h32v26c0 10-32 10-32 0Z" fill="#a9623f" />
+                  <path d="M54 88c-6-46 18-66 48-66s52 20 44 68c-3 18-8 26-14 30H68c-8-6-12-16-14-32Z" fill="#33211c" />
+                  <ellipse cx="100" cy="90" rx="35" ry="42" fill="#c67b52" />
+                  <path d="M64 82c4-26 18-34 40-34 18 0 28 10 32 32-22 0-34-6-42-16-6 10-16 16-30 18Z" fill="#33211c" />
+                  <circle cx="87" cy="92" r="4" fill="#33211c" /><circle cx="114" cy="92" r="4" fill="#33211c" />
+                  <path d="M88 111c7 8 18 8 25 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="studio-views" role="group" aria-label="Try where the camera goes">
+            <button type="button" data-view="burbuja" aria-pressed="true">Bubble</button>
+            <button type="button" data-view="vertical" aria-pressed="false">Vertical Reel</button>
+            <button type="button" data-view="sin" aria-pressed="false">No camera</button>
+          </div>
+          <div class="lanes" aria-hidden="true">
+            <div class="lane screen"><b>screen.mp4</b><span></span></div>
+            <div class="lane camera"><b>camera.mp4</b><span></span></div>
+            <div class="lane mic"><b>mic.m4a</b><span></span></div>
+            <div class="lane system"><b>system.m4a</b><span></span></div>
+          </div>
+          <p class="studio-hint">Drag the camera: it is its own file, so you put it wherever you want after recording.</p>
         </div>
       </header>
+
+      <script>
+        // Hero mini editor: switches the layout and lets you drag the camera.
+        (function () {
+          var st = document.getElementById("studio"), frame = st.querySelector(".studio-frame"), cam = st.querySelector(".studio-cam");
+          st.querySelectorAll("button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              st.dataset.view = b.dataset.view;
+              cam.style.left = cam.style.top = "";
+              st.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+            });
+          });
+          var grab = null;
+          cam.addEventListener("pointerdown", function (e) {
+            if (st.dataset.view !== "burbuja") return;
+            var r = cam.getBoundingClientRect();
+            grab = { x: e.clientX - r.left, y: e.clientY - r.top };
+            cam.setPointerCapture(e.pointerId);
+            cam.classList.add("grab");
+          });
+          cam.addEventListener("pointermove", function (e) {
+            if (!grab) return;
+            var f = frame.getBoundingClientRect();
+            var x = Math.max(0, Math.min(f.width - cam.offsetWidth, e.clientX - f.left - grab.x));
+            var y = Math.max(0, Math.min(f.height - cam.offsetHeight, e.clientY - f.top - grab.y));
+            cam.style.left = (x / f.width) * 100 + "%";
+            cam.style.top = (y / f.height) * 100 + "%";
+          });
+          ["pointerup", "pointercancel"].forEach(function (n) {
+            cam.addEventListener(n, function () { grab = null; cam.classList.remove("grab"); });
+          });
+        })();
+      </script>
 
       <section id="pistas">
         <h2>One recording, four files</h2>
@@ -162,12 +241,28 @@
             <p>Whatever plays on the computer, separate from the microphone.</p>
           </div>
         </div>
-        <div class="timeline" aria-hidden="true">
-          <p>This is how they land in your editor: same start and end marks.</p>
-          <div class="lane">screen.mp4 <span></span></div>
-          <div class="lane">camera.mp4 <span></span></div>
-          <div class="lane">mic.m4a <span></span></div>
-          <div class="lane">system.m4a <span></span></div>
+      </section>
+
+      <section id="uso" class="use">
+        <div>
+          <h2>How it works</h2>
+          <ol>
+            <li><b>Pick what to record</b><span>Screen or window, camera, microphone and system audio. Each one turns on or off on its own.</span></li>
+            <li><b>Press Record</b><span>A countdown gives you time to get ready. Pause as many times as you want.</span></li>
+            <li><b>Stop and open the folder</b><span>The files are in <code>Videos\Dualrec</code>, one folder per recording, ready for your editor.</span></li>
+          </ol>
+        </div>
+        <img src="../assets/grabando.webp" width="880" height="1520" loading="lazy" alt="Dualrec while recording: REC indicator with the elapsed time and pause and stop buttons" />
+      </section>
+
+      <section class="barra">
+        <div class="barra-demo" aria-hidden="true">
+          <div class="float-bar"><i></i><div><b>04:12</b><small>Lesson 3</small></div><em><u></u></em><span class="p"></span><span class="s"></span></div>
+        </div>
+        <div>
+          <h2>Always know how long you have been recording</h2>
+          <p class="sub">While you record, a small bar stays on top of everything with the time, pause and stop. You see it even with Dualrec minimized, and it does not show up in the video.</p>
+          <p class="sub">If the microphone is not picking anything up, it tells you right then, not after you finish the class.</p>
         </div>
       </section>
 
@@ -223,20 +318,7 @@
         </div>
       </section>
 
-      <section>
-        <h2>How it works</h2>
-        <div class="steps">
-          <ol>
-            <li><b>Pick what to record</b><span>Screen or window, camera, microphone and system audio. Each one turns on or off on its own.</span></li>
-            <li><b>Press Record</b><span>Or use the shortcut. Pause as many times as you want.</span></li>
-            <li><b>Stop and open the folder</b><span>The files are in <code>Videos\Dualrec</code>, one folder per recording, ready for your editor.</span></li>
-          </ol>
-          <img src="../assets/grabando.png" width="568" height="997" loading="lazy" alt="Dualrec while recording: REC indicator with the elapsed time and pause and stop buttons" />
-        </div>
-      </section>
-
       <section id="ia" class="ai">
-        <p class="ai-tag">New in version 0.1.2</p>
         <h2>Ask Claude for the video</h2>
         <p class="sub">Dualrec ships with an MCP connector for Claude. Because each source is its own file, the AI builds the video for you: write what you want and it exports the MP4 on your computer.</p>
         <div class="ai-grid">

@@ -86,3 +86,36 @@ No es una iteración: se publica por el lanzamiento. Datos en `data/2026-12-07.j
 
 **Para revisar la próxima**
 - [ ] ¿Indexaron la nota de transcripción? ¿Trae impresiones propias?
+
+---
+
+## Iteración 2 — 2026-12-24
+
+**Métricas (2026-11-27 → 2026-12-24)** → `data/2026-12-24.json`
+- Clics **0** · Impresiones **188** (107 al 7/12) · Pos. media **22,4** (25,2) · 20 queries, 12 páginas.
+- `queryCoverage` **0,71**. Descargas acumuladas en GitHub: 36 (19 al 6/12).
+- Del 17 al 23/12 casi no hubo impresiones (2 en 7 días, contra unas 11 por día antes). Causa sin confirmar:
+  puede ser la fecha, el retraso de los datos o una caída real. Mirarlo primero la próxima.
+
+**Verificación de la iteración anterior**
+- Nota de Loom EN: **Google no la volvió a rastrear desde el 24/11**, así que el listado del 3/12 todavía no se midió.
+  Aun así, "loom alternative" pasó de 23,1 a 19,9 y "loom alternatives" de 20,5 a 14,4.
+- `loom-vs-obs`, Meet, transcripción y clase a reels ES: **indexadas**.
+- Home ES: **rastreada, sin indexar** (último rastreo 20/11). Es el problema más importante.
+- `http://` responde 200 en vez de redirigir a HTTPS: falta "Enforce HTTPS" en GitHub Pages.
+
+**Cambios** (sin publicar todavía)
+- Nota nueva `loom-gratis` (ES `loom-gratis-limites`, EN `is-loom-free-plan-limits`), por "is there a free version of loom?"
+  (pos. 7) y "free loom" (15). Entrante desde `loom-vs-obs`; enlaza a la nota de Loom.
+- Home rediseñada (mismo title, H1 y preguntas), con capturas en WebP y tipografía propia.
+- Nota de Loom: sin tocar. Sigue congelada hasta que Google la rastree.
+
+**Hipótesis**
+- Con el rastreo de la nota de Loom, el cluster baja de la posición 15. Primer clic en 2–4 semanas.
+- La nota nueva junta impresiones de "loom free" sin sacarle a la de alternativas.
+
+**Para revisar la próxima (dos semanas después de publicar)**
+- [ ] ¿Volvieron las impresiones después del 23/12?
+- [ ] ¿Se indexó la home en español?
+- [ ] ¿Se rastreó la nota de Loom EN?
+- [ ] ¿La nota nueva canibaliza a la de alternativas?

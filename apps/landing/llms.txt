@@ -7,7 +7,7 @@ Key facts:
 - Platform: Windows 10 and 11. There is no Mac version yet (planned).
 - Price: free. Source code is public on GitHub.
 - Output: one folder per recording under `Videos\Dualrec`, with `screen.mp4` (a full screen or a single window), `camera.mp4` (webcam at full resolution), `mic.m4a` (microphone) and `system.m4a` (system audio). All tracks start at the same instant and have the same length, so they line up when placed at the start of an editor timeline.
-- Features: floating camera bubble that is left out of the screen recording, live preview of the selected screen, pause that keeps all tracks in sync, global shortcuts (Ctrl+Alt+R to start/stop, Ctrl+Alt+P to pause), hardware H.264 encoding on NVIDIA, Intel and AMD with a CPU fallback.
+- Features: floating bar with the elapsed time, pause and stop while recording (since 0.1.8, left out of the video), 3 or 5 second countdown, warning when the microphone is silent, floating camera bubble that is left out of the screen recording, live preview of the selected screen, pause that keeps all tracks in sync, global shortcuts (Ctrl+Alt+R to start/stop, Ctrl+Alt+P to pause), hardware H.264 encoding on NVIDIA, Intel and AMD with a CPU fallback.
 - Each source (screen, camera, microphone, system audio) can be turned on or off independently.
 - The app interface is available in English and Spanish (English since 0.1.3; it follows the Windows language and can be switched in Settings). The website is available in Spanish and English.
 - The installer is about 30 MB and is not code-signed yet: Windows SmartScreen may ask the user to choose "More info" and then "Run anyway".
@@ -35,6 +35,7 @@ Key facts:
 - [Loom vs OBS: which one to record your screen and webcam (2026)](https://dualrec.malkadigital.com/en/blog/loom-vs-obs/): quick link and 5-minute cap versus no limits and setup, and when the webcam needs its own file
 - [How to record a Google Meet call for free on Windows](https://dualrec.malkadigital.com/en/blog/record-google-meet-free-windows/): recording the call with system audio, microphone and webcam when Meet itself does not offer recording
 - [How to transcribe a recording for free on Windows](https://dualrec.malkadigital.com/en/blog/transcribe-recording-free-offline-windows/): text and SRT captions made on your computer, without uploading the audio
+- [Is Loom free? Free plan limits in 2026](https://dualrec.malkadigital.com/en/blog/is-loom-free-plan-limits/): 5 minutes per video, 25 videos, what happens at the limit and what to use instead
 - [Blog index](https://dualrec.malkadigital.com/en/blog/) and [RSS feed](https://dualrec.malkadigital.com/en/blog/feed.xml)
 
 ## Guías (Español)
@@ -48,6 +49,7 @@ Key facts:
 - [Loom vs OBS: cuál conviene para grabar pantalla y cámara (2026)](https://dualrec.malkadigital.com/blog/loom-vs-obs/): link rápido con tope de 5 minutos contra sin límites con configuración, y cuándo conviene la cámara aparte
 - [Cómo grabar una reunión de Google Meet gratis en Windows](https://dualrec.malkadigital.com/blog/grabar-reunion-google-meet-gratis-windows/): grabar la llamada con audio del sistema, micrófono y cámara cuando Meet no ofrece grabar
 - [Cómo transcribir una grabación gratis en Windows](https://dualrec.malkadigital.com/blog/transcribir-audio-a-texto-gratis-windows/): texto y subtítulos SRT hechos en tu computadora, sin subir el audio
+- [¿Loom es gratis? Límites del plan gratis en 2026](https://dualrec.malkadigital.com/blog/loom-gratis-limites/): 5 minutos por video, 25 videos, qué pasa al llegar al tope y qué usar en su lugar
 - [Índice del blog](https://dualrec.malkadigital.com/blog/) y [feed RSS](https://dualrec.malkadigital.com/blog/feed.xml)
 
 ## Optional
