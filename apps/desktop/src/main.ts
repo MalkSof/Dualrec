@@ -1,9 +1,10 @@
 import { createApp } from "vue";
 import App from "./App.vue";
+import Bar from "./Bar.vue";
 import Bubble from "./Bubble.vue";
 import "./styles.css";
 
-// La misma página sirve a las dos ventanas: la principal y la burbuja.
-const isBubble = location.hash === "#bubble";
-if (isBubble) document.documentElement.classList.add("bubble");
-createApp(isBubble ? Bubble : App).mount("#app");
+// La misma página sirve a las tres ventanas: la principal, la burbuja y la barra.
+const floating = { "#bubble": Bubble, "#bar": Bar }[location.hash];
+if (floating) document.documentElement.classList.add("floating");
+createApp(floating ?? App).mount("#app");

@@ -102,10 +102,26 @@ export interface Status {
   elapsed_ms: number;
   screen_frames: number;
   mic_peak: number;
+  mic_silent_ms: number;
   camera_active: boolean;
   cloud: CloudProgress | null;
   uploads_active: number;
 }
+
+export interface BarStatus {
+  paused: boolean;
+  elapsed_ms: number;
+  mic_peak: number | null;
+  mic_silent_ms: number;
+}
+/** Lo que la ventana principal le avisa a la barra flotante (evento `bar-state`). */
+export type BarState =
+  | { phase: "countdown"; seconds: number }
+  | { phase: "starting" | "recording" | "stopping"; name: string }
+  | { phase: "saved"; duration_ms: number };
+
+/** Desde cuándo avisar que el micrófono no capta nada. */
+export const MIC_SILENT_MS = 10_000;
 
 export interface ClaudeStatus {
   desktop_found: boolean;
@@ -138,6 +154,9 @@ export const api = {
   resume: () => invoke<void>("resume_recording"),
   stop: () => invoke<Manifest>("stop_recording"),
   status: () => invoke<Status>("get_status"),
+  barStatus: () => invoke<BarStatus | null>("get_bar_status"),
+  setBar: (visible: boolean) => invoke<void>("set_bar", { visible }),
+  sleep: (ms: number) => invoke<void>("sleep_ms", { ms }),
   recordings: (dir: string) => invoke<Manifest[]>("list_recordings", { dir }),
   openFolder: (path: string) => invoke<void>("open_folder", { path }),
   copyText: (text: string) => invoke<boolean>("copy_text", { text }),

@@ -37,6 +37,8 @@ Grabador estilo Loom que guarda **pantalla, cámara, micrófono y audio del sist
 
 - Elegís **pantalla o ventana**, **cámara**, **micrófono** y si querés el **audio del sistema**.
 - **Burbuja de cámara flotante**, siempre visible, que se arrastra y cambia de tamaño con doble clic.
+- **Barra flotante mientras grabás**, con el tiempo, el nivel del micrófono, pausa y corte. Queda por encima de todo y no sale en el video.
+- **Cuenta regresiva** de 3 o 5 segundos antes de grabar (se puede sacar) y aviso si el micrófono no capta nada.
 - **Grabar, pausar y cortar**, también con atajos globales: `Ctrl+Alt+R` (grabar / cortar) y `Ctrl+Alt+P` (pausar / reanudar).
 - Dualrec y la burbuja **no salen en `screen.mp4`** (se excluyen de la captura; se puede desactivar).
 - **Vista previa en vivo** de la pantalla o ventana elegida, para ver qué se va a grabar.

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
-import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { emitTo, listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
 import {
   api,
   formatClock,
   formatSize,
+  MIC_SILENT_MS,
+  type BarState,
   type CameraDesc,
   type ClaudeStatus,
   type CloudConfig,
@@ -39,6 +41,9 @@ const settings = reactive({
   maxHeight: 1080,
   cursor: true,
   bubble: true,
+  bar: true,
+  /** Segundos de cuenta regresiva antes de grabar; 0 la saca. */
+  countdown: 3,
   hideFromCapture: true,
   outDir: "",
   cloudOn: false,
@@ -64,6 +69,7 @@ const status = ref<Status>({
   elapsed_ms: 0,
   screen_frames: 0,
   mic_peak: 0,
+  mic_silent_ms: 0,
   camera_active: false,
   cloud: null,
   uploads_active: 0,
@@ -86,7 +92,16 @@ const recName = ref("");
 /** Nombre de la grabación en curso. */
 const currentName = ref("");
 
+/** Segundos que faltan para empezar; 0 si no hay cuenta regresiva. */
+const countdown = ref(0);
+
 const recording = computed(() => status.value.recording);
+/** Las fuentes no se tocan desde que se aprieta Grabar hasta que termina de guardar. */
+const locked = computed(() => recording.value || !!busy.value || countdown.value > 0);
+const micSilent = computed(
+  () =>
+    recording.value && !status.value.paused && settings.micOn && micReady.value && status.value.mic_silent_ms > MIC_SILENT_MS,
+);
 const audioMode = computed(() => settings.mode === "audio");
 const cameraLive = computed(() => !audioMode.value && settings.cameraOn && camera.value !== null);
 const hasAudio = computed(() => (settings.micOn && micReady.value) || settings.systemOn);
@@ -347,11 +362,51 @@ function hasVoice(m: Manifest): boolean {
   return m.tracks.some((tr) => (tr.kind === "mic" || tr.kind === "system") && !tr.error);
 }
 
+/** Cuenta regresiva. Devuelve false si se canceló. */
+async function runCountdown(): Promise<boolean> {
+  for (let n = settings.countdown; n > 0; n--) {
+    countdown.value = n;
+    await showBar({ phase: "countdown", seconds: n });
+    await api.sleep(1000);
+    if (!countdown.value) return false;
+  }
+  countdown.value = 0;
+  return true;
+}
+
+function cancelCountdown() {
+  countdown.value = 0;
+  void hideBar();
+}
+
+/** Cada aviso a la barra invalida el cierre demorado del anterior. */
+let barTurn = 0;
+
+async function showBar(state: BarState) {
+  barTurn++;
+  if (!settings.bar) return;
+  try {
+    await emitTo("bar", "bar-state", state);
+    await api.setBar(true);
+  } catch {
+    /* la barra es opcional */
+  }
+}
+
+async function hideBar(afterMs = 0) {
+  const turn = ++barTurn;
+  if (afterMs) await api.sleep(afterMs);
+  if (turn === barTurn) await api.setBar(false).catch(() => {});
+}
+
 async function start() {
-  if (busy.value || recording.value) return;
+  if (locked.value) return;
   if (!hasSource.value) return fail(audioMode.value ? t("needAudio") : "Elegí al menos una fuente para grabar.");
-  busy.value = "starting";
   error.value = "";
+  if (!(await runCountdown())) return;
+  busy.value = "starting";
+  const name = recName.value.trim();
+  await showBar({ phase: "starting", name });
   try {
     await api.start({
       screen: screenTarget.value,
@@ -364,15 +419,17 @@ async function start() {
         quality: settings.quality,
         max_height: settings.maxHeight || null,
         cursor: settings.cursor,
-        name: recName.value.trim() || null,
+        name: name || null,
       },
       cloud: cloudConfig.value,
-      title: recName.value.trim() || null,
+      title: name || null,
     });
-    currentName.value = recName.value.trim();
+    currentName.value = name;
     last.value = null;
-    status.value = { ...status.value, recording: true, paused: false, elapsed_ms: 0 };
+    status.value = { ...status.value, recording: true, paused: false, elapsed_ms: 0, mic_silent_ms: 0 };
+    await showBar({ phase: "recording", name });
   } catch (e) {
+    void hideBar();
     fail(e);
   } finally {
     busy.value = "";
@@ -382,14 +439,17 @@ async function start() {
 async function stop() {
   if (busy.value || !recording.value) return;
   busy.value = "stopping";
+  await showBar({ phase: "stopping", name: currentName.value });
   try {
     last.value = await api.stop();
+    void showBar({ phase: "saved", duration_ms: last.value.duration_ms }).then(() => hideBar(2500));
     status.value = { ...status.value, recording: false, paused: false };
     recName.value = "";
     currentName.value = "";
     scroller.value?.scrollTo({ top: 0, behavior: "smooth" });
     await loadRecent();
   } catch (e) {
+    void hideBar();
     fail(e);
   } finally {
     busy.value = "";
@@ -456,6 +516,13 @@ function totalSize(m: Manifest): number {
 watch(() => [settings.cameraOn, settings.cameraIndex, settings.mode], applyCamera);
 watch(() => [settings.micOn, settings.micName], applyMic);
 watch(() => settings.bubble, syncBubble);
+watch(
+  () => settings.bar,
+  (on) => {
+    if (!on) void hideBar();
+    else if (recording.value) void showBar({ phase: "recording", name: currentName.value });
+  },
+);
 watch(() => settings.hideFromCapture, (v) => void api.setCaptureHidden(v));
 watch(() => settings.outDir, loadRecent);
 watch(cloudConfig, resumePending);
@@ -493,7 +560,10 @@ onMounted(async () => {
   }, 120);
 
   unlisten = await listen<string>("shortcut", ({ payload }) => {
-    if (payload === "toggle-record") void (recording.value ? stop() : start());
+    if (payload === "toggle-record") {
+      if (countdown.value) cancelCountdown();
+      else void (recording.value ? stop() : start());
+    }
     else if (payload === "toggle-pause") void togglePause();
   });
 });
@@ -506,7 +576,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="app">
+  <div class="app" @keydown.esc="countdown && cancelCountdown()">
     <header class="top">
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
@@ -535,11 +605,11 @@ onBeforeUnmount(() => {
 
     <main ref="scroller" class="scroll">
       <div class="mode" role="radiogroup" :aria-label="t('modeLabel')">
-        <button role="radio" :aria-checked="!audioMode" :disabled="recording || !!busy" @click="settings.mode = 'video'">
+        <button role="radio" :aria-checked="!audioMode" :disabled="locked" @click="settings.mode = 'video'">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="2.4" /><path d="m16 10.5 5.5-3v9l-5.5-3" /></svg>
           {{ t("modeVideo") }}
         </button>
-        <button role="radio" :aria-checked="audioMode" :disabled="recording || !!busy" @click="settings.mode = 'audio'">
+        <button role="radio" :aria-checked="audioMode" :disabled="locked" @click="settings.mode = 'audio'">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5" /></svg>
           {{ t("modeAudio") }}
         </button>
@@ -553,6 +623,7 @@ onBeforeUnmount(() => {
           <b>{{ settings.micOn && micReady ? settings.micName : t("noMicOn") }}</b>
           <span>{{ settings.systemOn ? t("audioPlusSystem") : t("audioOnlyMic") }}</span>
         </div>
+        <div v-if="countdown" class="count" aria-hidden="true"><b :key="countdown">{{ countdown }}</b></div>
         <div v-if="recording" class="rec-pill">
           <span class="dot" :class="{ paused: status.paused }" />
           {{ status.paused ? t("paused") : "REC" }} {{ formatClock(status.elapsed_ms) }}
@@ -588,8 +659,14 @@ onBeforeUnmount(() => {
           {{ status.paused ? t("paused") : "REC" }} {{ formatClock(status.elapsed_ms) }}
           <span v-if="currentName" class="rec-name">· {{ currentName }}</span>
         </div>
+        <div v-if="countdown" class="count" aria-hidden="true"><b :key="countdown">{{ countdown }}</b></div>
         <div v-if="recording && cloud" class="cloud-pill" :class="cloud.state">{{ cloudLabel }}</div>
       </section>
+
+      <div v-if="micSilent" class="notice" role="alert">
+        <b>{{ t("micSilent") }}</b>
+        {{ t("micSilentHint") }}
+      </div>
 
       <section v-if="last" class="card">
         <div class="result-head">
@@ -644,19 +721,19 @@ onBeforeUnmount(() => {
           </div>
           <div class="label">{{ t("screen") }} <small>screen.mp4</small></div>
           <div class="seg" role="tablist">
-            <button :class="{ active: settings.screenMode === 'monitor' }" :disabled="recording" @click="settings.screenMode = 'monitor'">{{ t("screen") }}</button>
-            <button :class="{ active: settings.screenMode === 'window' }" :disabled="recording" @click="settings.screenMode = 'window'; refreshDevices()">{{ t("window") }}</button>
-            <button :class="{ active: settings.screenMode === 'none' }" :disabled="recording" @click="settings.screenMode = 'none'">{{ t("no") }}</button>
+            <button :class="{ active: settings.screenMode === 'monitor' }" :disabled="locked" @click="settings.screenMode = 'monitor'">{{ t("screen") }}</button>
+            <button :class="{ active: settings.screenMode === 'window' }" :disabled="locked" @click="settings.screenMode = 'window'; refreshDevices()">{{ t("window") }}</button>
+            <button :class="{ active: settings.screenMode === 'none' }" :disabled="locked" @click="settings.screenMode = 'none'">{{ t("no") }}</button>
           </div>
           <div v-if="settings.screenMode === 'monitor'" class="wide">
-            <select v-model.number="settings.monitorIndex" :disabled="recording" :aria-label="t('screenToRecord')">
+            <select v-model.number="settings.monitorIndex" :disabled="locked" :aria-label="t('screenToRecord')">
               <option v-for="m in devices?.monitors ?? []" :key="m.index" :value="m.index">
                 {{ native(m.name) }} — {{ m.width }}×{{ m.height }}{{ m.primary ? t("primary") : "" }}
               </option>
             </select>
           </div>
           <div v-else-if="settings.screenMode === 'window'" class="wide">
-            <select v-model.number="settings.windowHwnd" :disabled="recording" :aria-label="t('windowToRecord')" @focus="refreshDevices">
+            <select v-model.number="settings.windowHwnd" :disabled="locked" :aria-label="t('windowToRecord')" @focus="refreshDevices">
               <option v-if="!devices?.windows.length" :value="0">{{ t("noWindows") }}</option>
               <option v-for="w in devices?.windows ?? []" :key="w.hwnd" :value="w.hwnd">
                 {{ w.title }}{{ w.process ? ` — ${w.process}` : "" }}
@@ -676,9 +753,9 @@ onBeforeUnmount(() => {
             {{ t("camera") }}
             <small>{{ cameraBusy ? t("openingCamera") : camera ? `camera.mp4 · ${camera.width}×${camera.height}` : "camera.mp4" }}</small>
           </div>
-          <button class="switch" role="switch" :aria-checked="settings.cameraOn && !!devices?.cameras.length" :disabled="recording || cameraBusy || !devices?.cameras.length" :aria-label="t('recordCamera')" @click="settings.cameraOn = !settings.cameraOn" />
+          <button class="switch" role="switch" :aria-checked="settings.cameraOn && !!devices?.cameras.length" :disabled="locked || cameraBusy || !devices?.cameras.length" :aria-label="t('recordCamera')" @click="settings.cameraOn = !settings.cameraOn" />
           <div class="wide">
-            <select v-model.number="settings.cameraIndex" :disabled="recording || cameraBusy || !settings.cameraOn" :aria-label="t('camera')">
+            <select v-model.number="settings.cameraIndex" :disabled="locked || cameraBusy || !settings.cameraOn" :aria-label="t('camera')">
               <option v-if="!devices?.cameras.length" :value="-1">{{ t("noCamera") }}</option>
               <option v-for="c in devices?.cameras ?? []" :key="c.index" :value="c.index">{{ native(c.name) }}</option>
             </select>
@@ -693,9 +770,9 @@ onBeforeUnmount(() => {
             </svg>
           </div>
           <div class="label">{{ t("mic") }} <small>mic.m4a</small></div>
-          <button class="switch" role="switch" :aria-checked="settings.micOn && !!devices?.mics.length" :disabled="recording || !devices?.mics.length" :aria-label="t('recordMic')" @click="settings.micOn = !settings.micOn" />
+          <button class="switch" role="switch" :aria-checked="settings.micOn && !!devices?.mics.length" :disabled="locked || !devices?.mics.length" :aria-label="t('recordMic')" @click="settings.micOn = !settings.micOn" />
           <div class="wide">
-            <select v-model="settings.micName" :disabled="recording || !settings.micOn" :aria-label="t('mic')">
+            <select v-model="settings.micName" :disabled="locked || !settings.micOn" :aria-label="t('mic')">
               <option v-if="!devices?.mics.length" value="">{{ t("noMic") }}</option>
               <option v-for="m in devices?.mics ?? []" :key="m" :value="m">{{ m }}</option>
             </select>
@@ -714,94 +791,9 @@ onBeforeUnmount(() => {
             {{ t("systemAudio") }}
             <small>system.m4a{{ devices?.system_output ? ` · ${devices.system_output}` : "" }}</small>
           </div>
-          <button class="switch" role="switch" :aria-checked="settings.systemOn" :disabled="recording" :aria-label="t('recordSystem')" @click="settings.systemOn = !settings.systemOn" />
+          <button class="switch" role="switch" :aria-checked="settings.systemOn" :disabled="locked" :aria-label="t('recordSystem')" @click="settings.systemOn = !settings.systemOn" />
         </div>
       </section>
-
-      <details class="card">
-        <summary>{{ t("settings") }} <small>{{ audioMode ? t("settingsAudioSummary") : t("settingsSummary", { fps: settings.fps, quality: t(QUALITY[settings.quality]).toLowerCase() }) }}</small></summary>
-        <div v-if="!audioMode" class="grid">
-          <div class="field">
-            <label for="fps">{{ t("frames") }}</label>
-            <select id="fps" v-model.number="settings.fps" :disabled="recording">
-              <option :value="30">30 fps</option>
-              <option :value="60">60 fps</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="quality">{{ t("quality") }}</label>
-            <select id="quality" v-model="settings.quality" :disabled="recording">
-              <option value="alta">{{ t("qualityHigh") }}</option>
-              <option value="media">{{ t("qualityMedium") }}</option>
-              <option value="baja">{{ t("qualityLow") }}</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="res">{{ t("resolution") }}</label>
-            <select id="res" v-model.number="settings.maxHeight" :disabled="recording">
-              <option :value="0">{{ t("native") }}</option>
-              <option :value="1440">1440p</option>
-              <option :value="1080">1080p</option>
-              <option :value="720">720p</option>
-            </select>
-          </div>
-        </div>
-        <label v-if="!audioMode" class="opt">
-          <span>{{ t("bubble") }}<small>{{ t("bubbleHint") }}</small></span>
-          <button class="switch" role="switch" :aria-checked="settings.bubble" @click="settings.bubble = !settings.bubble" />
-        </label>
-        <label v-if="!audioMode" class="opt">
-          <span>{{ t("hideApp") }}<small>{{ t("hideAppHint") }}</small></span>
-          <button class="switch" role="switch" :aria-checked="settings.hideFromCapture" @click="settings.hideFromCapture = !settings.hideFromCapture" />
-        </label>
-        <label v-if="!audioMode" class="opt">
-          <span>{{ t("cursor") }}<small>{{ t("cursorHint") }}</small></span>
-          <button class="switch" role="switch" :aria-checked="settings.cursor" :disabled="recording" @click="settings.cursor = !settings.cursor" />
-        </label>
-        <div class="opt">
-          <span>{{ t("folder") }}<small :title="settings.outDir">{{ settings.outDir }}</small></span>
-          <button class="ghost" :disabled="recording" @click="pickFolder">{{ t("change") }}</button>
-        </div>
-        <div class="opt">
-          <span>{{ t("language") }}</span>
-          <div class="seg">
-            <button :class="{ active: lang === 'es' }" @click="lang = 'es'">Español</button>
-            <button :class="{ active: lang === 'en' }" @click="lang = 'en'">English</button>
-          </div>
-        </div>
-      </details>
-
-      <details v-if="CLOUD_ENABLED" class="card">
-        <summary>{{ t("cloud") }} <small>{{ settings.cloudOn ? (cloudConfig ? t("cloudOn") : t("cloudNeedsSetup")) : t("cloudOff") }}</small></summary>
-        <label class="opt first">
-          <span>{{ t("cloudUpload") }}<small>{{ t("cloudUploadHint") }}</small></span>
-          <button class="switch" role="switch" :aria-checked="settings.cloudOn" :disabled="recording" @click="settings.cloudOn = !settings.cloudOn" />
-        </label>
-        <div class="fields">
-          <label for="api-url">{{ t("apiUrl") }}</label>
-          <input id="api-url" v-model="settings.apiUrl" class="text" type="url" :placeholder="t('apiUrlPlaceholder')" spellcheck="false" :disabled="recording" />
-          <label for="api-token">{{ t("apiToken") }}</label>
-          <input id="api-token" v-model="settings.apiToken" class="text" type="password" placeholder="dr_…" autocomplete="off" spellcheck="false" :disabled="recording" />
-          <div class="test">
-            <button class="ghost" :disabled="cloudTesting || !settings.apiUrl.trim() || !settings.apiToken.trim()" @click="testCloud">{{ cloudTesting ? t("testing") : t("testConnection") }}</button>
-            <small v-if="cloudTest" :class="cloudTest.ok ? 'good' : 'bad'">{{ cloudTest.ok ? t("connectedAs", { name: cloudTest.text }) : native(cloudTest.text) }}</small>
-          </div>
-        </div>
-      </details>
-
-      <details class="card">
-        <summary>{{ t("claude") }} <small>{{ claude?.connected ? t("claudeConnected") : t("claudeSummary") }}</small></summary>
-        <div class="fields">
-          <p class="about">{{ t("claudeAbout") }}</p>
-          <div class="test">
-            <button class="ghost" :disabled="claudeBusy || !settings.outDir" @click="connectClaude">{{ claude?.connected ? t("claudeReconnect") : t("claudeConnect") }}</button>
-            <button class="ghost" :disabled="!claude" :title="t('claudeCopyTitle')" @click="copyClaudeCommand">{{ claudeCopied ? t("copied") : t("claudeCopy") }}</button>
-          </div>
-          <small v-if="claudeNote" :class="claudeNote.ok ? 'good' : 'bad'">{{ claudeNote.ok ? t("claudeDone") : native(claudeNote.text) }}</small>
-          <small v-else-if="claude && !claude.desktop_found" class="muted">{{ t("claudeNeedsDesktop") }}</small>
-          <small class="muted">{{ t("claudeExportsBefore") }} <code>exports</code> {{ t("claudeExportsAfter") }}</small>
-        </div>
-      </details>
 
       <details class="card">
         <summary>{{ t("recordings") }} <small>{{ recent.length || "" }}</small></summary>
@@ -834,10 +826,109 @@ onBeforeUnmount(() => {
         </div>
         </div>
       </details>
+
+      <details class="card">
+        <summary>{{ t("settings") }} <small>{{ audioMode ? t("settingsAudioSummary") : t("settingsSummary", { fps: settings.fps, quality: t(QUALITY[settings.quality]).toLowerCase() }) }}</small></summary>
+        <div v-if="!audioMode" class="grid">
+          <div class="field">
+            <label for="fps">{{ t("frames") }}</label>
+            <select id="fps" v-model.number="settings.fps" :disabled="locked">
+              <option :value="30">30 fps</option>
+              <option :value="60">60 fps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quality">{{ t("quality") }}</label>
+            <select id="quality" v-model="settings.quality" :disabled="locked">
+              <option value="alta">{{ t("qualityHigh") }}</option>
+              <option value="media">{{ t("qualityMedium") }}</option>
+              <option value="baja">{{ t("qualityLow") }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="res">{{ t("resolution") }}</label>
+            <select id="res" v-model.number="settings.maxHeight" :disabled="locked">
+              <option :value="0">{{ t("native") }}</option>
+              <option :value="1440">1440p</option>
+              <option :value="1080">1080p</option>
+              <option :value="720">720p</option>
+            </select>
+          </div>
+        </div>
+        <label v-if="!audioMode" class="opt">
+          <span>{{ t("bubble") }}<small>{{ t("bubbleHint") }}</small></span>
+          <button class="switch" role="switch" :aria-checked="settings.bubble" @click="settings.bubble = !settings.bubble" />
+        </label>
+        <label v-if="!audioMode" class="opt">
+          <span>{{ t("hideApp") }}<small>{{ t("hideAppHint") }}</small></span>
+          <button class="switch" role="switch" :aria-checked="settings.hideFromCapture" @click="settings.hideFromCapture = !settings.hideFromCapture" />
+        </label>
+        <label v-if="!audioMode" class="opt">
+          <span>{{ t("cursor") }}<small>{{ t("cursorHint") }}</small></span>
+          <button class="switch" role="switch" :aria-checked="settings.cursor" :disabled="locked" @click="settings.cursor = !settings.cursor" />
+        </label>
+        <label class="opt">
+          <span>{{ t("bar") }}<small>{{ t("barHint") }}</small></span>
+          <button class="switch" role="switch" :aria-checked="settings.bar" @click="settings.bar = !settings.bar" />
+        </label>
+        <div class="opt">
+          <span>{{ t("countdown") }}<small>{{ t("countdownHint") }}</small></span>
+          <div class="seg" role="radiogroup" :aria-label="t('countdown')">
+            <button v-for="n in [0, 3, 5]" :key="n" role="radio" :aria-checked="settings.countdown === n" :class="{ active: settings.countdown === n }" :disabled="locked" @click="settings.countdown = n">{{ n ? `${n} s` : t("no") }}</button>
+          </div>
+        </div>
+        <div class="opt">
+          <span>{{ t("folder") }}<small :title="settings.outDir">{{ settings.outDir }}</small></span>
+          <button class="ghost" :disabled="locked" @click="pickFolder">{{ t("change") }}</button>
+        </div>
+        <div class="opt">
+          <span>{{ t("language") }}</span>
+          <div class="seg">
+            <button :class="{ active: lang === 'es' }" @click="lang = 'es'">Español</button>
+            <button :class="{ active: lang === 'en' }" @click="lang = 'en'">English</button>
+          </div>
+        </div>
+      </details>
+
+      <details v-if="CLOUD_ENABLED" class="card">
+        <summary>{{ t("cloud") }} <small>{{ settings.cloudOn ? (cloudConfig ? t("cloudOn") : t("cloudNeedsSetup")) : t("cloudOff") }}</small></summary>
+        <label class="opt first">
+          <span>{{ t("cloudUpload") }}<small>{{ t("cloudUploadHint") }}</small></span>
+          <button class="switch" role="switch" :aria-checked="settings.cloudOn" :disabled="locked" @click="settings.cloudOn = !settings.cloudOn" />
+        </label>
+        <div class="fields">
+          <label for="api-url">{{ t("apiUrl") }}</label>
+          <input id="api-url" v-model="settings.apiUrl" class="text" type="url" :placeholder="t('apiUrlPlaceholder')" spellcheck="false" :disabled="locked" />
+          <label for="api-token">{{ t("apiToken") }}</label>
+          <input id="api-token" v-model="settings.apiToken" class="text" type="password" placeholder="dr_…" autocomplete="off" spellcheck="false" :disabled="locked" />
+          <div class="test">
+            <button class="ghost" :disabled="cloudTesting || !settings.apiUrl.trim() || !settings.apiToken.trim()" @click="testCloud">{{ cloudTesting ? t("testing") : t("testConnection") }}</button>
+            <small v-if="cloudTest" :class="cloudTest.ok ? 'good' : 'bad'">{{ cloudTest.ok ? t("connectedAs", { name: cloudTest.text }) : native(cloudTest.text) }}</small>
+          </div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>{{ t("claude") }} <small>{{ claude?.connected ? t("claudeConnected") : t("claudeSummary") }}</small></summary>
+        <div class="fields">
+          <p class="about">{{ t("claudeAbout") }}</p>
+          <div class="test">
+            <button class="ghost" :disabled="claudeBusy || !settings.outDir" @click="connectClaude">{{ claude?.connected ? t("claudeReconnect") : t("claudeConnect") }}</button>
+            <button class="ghost" :disabled="!claude" :title="t('claudeCopyTitle')" @click="copyClaudeCommand">{{ claudeCopied ? t("copied") : t("claudeCopy") }}</button>
+          </div>
+          <small v-if="claudeNote" :class="claudeNote.ok ? 'good' : 'bad'">{{ claudeNote.ok ? t("claudeDone") : native(claudeNote.text) }}</small>
+          <small v-else-if="claude && !claude.desktop_found" class="muted">{{ t("claudeNeedsDesktop") }}</small>
+          <small class="muted">{{ t("claudeExportsBefore") }} <code>exports</code> {{ t("claudeExportsAfter") }}</small>
+        </div>
+      </details>
     </main>
 
     <footer class="bottom">
-      <template v-if="!recording">
+      <div v-if="countdown" class="live-bar">
+        <div class="timer" role="status">{{ t("startsIn", { n: countdown }) }}</div>
+        <button class="round" @click="cancelCountdown">{{ t("cancel") }}</button>
+      </div>
+      <template v-else-if="!recording">
         <label class="name-field">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z" /></svg>
           <input
@@ -862,7 +953,7 @@ onBeforeUnmount(() => {
       </template>
       <template v-else>
         <div class="live-bar">
-          <div class="timer">
+          <div class="timer" role="timer">
             <span class="dot" :class="{ paused: status.paused }" />
             {{ formatClock(status.elapsed_ms) }}
             <small v-if="status.paused">{{ t("onPause") }}</small>

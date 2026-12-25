@@ -367,10 +367,50 @@ struct Status {
     elapsed_ms: u64,
     screen_frames: u64,
     mic_peak: f32,
+    /// Cuánto hace que el micrófono no capta nada, dentro de esta grabación.
+    mic_silent_ms: u64,
     camera_active: bool,
     /// Subida más reciente y cuántas siguen en curso.
     cloud: Option<CloudProgress>,
     uploads_active: usize,
+}
+
+/// Silencio del micrófono, sin contar lo anterior a que empezara la grabación.
+fn mic_silence(mic: Option<&Arc<AudioCapture>>, session: &Session) -> u64 {
+    let silent = mic.map(|m| m.silent_ms()).unwrap_or(0);
+    silent.min(session.elapsed().as_millis() as u64)
+}
+
+#[derive(Serialize)]
+struct BarStatus {
+    paused: bool,
+    elapsed_ms: u64,
+    /// `None` si no hay micrófono abierto.
+    mic_peak: Option<f32>,
+    mic_silent_ms: u64,
+}
+
+/// Lo que muestra la barra flotante; `None` si no se está grabando. La barra lo
+/// pide por su cuenta porque los timers de la ventana principal se frenan al minimizarla.
+#[tauri::command(async)]
+fn get_bar_status(state: State<AppState>) -> Option<BarStatus> {
+    let session = state.session.lock();
+    let s = session.as_ref()?;
+    let mic = state.mic.lock().clone();
+    Some(BarStatus {
+        paused: s.is_paused(),
+        elapsed_ms: s.elapsed().as_millis() as u64,
+        mic_peak: mic.as_ref().map(|m| m.take_bar_peak()),
+        mic_silent_ms: mic_silence(mic.as_ref(), s),
+    })
+}
+
+/// Espera nativa para la cuenta regresiva: con la ventana minimizada, `setTimeout`
+/// puede demorarse hasta un minuto.
+#[tauri::command]
+async fn sleep_ms(ms: u64) {
+    let wait = std::time::Duration::from_millis(ms.min(10_000));
+    let _ = tauri::async_runtime::spawn_blocking(move || std::thread::sleep(wait)).await;
 }
 
 // `async`: corre fuera del hilo de la ventana, que no debe esperar el candado
@@ -379,6 +419,8 @@ struct Status {
 fn get_status(state: State<AppState>) -> Status {
     let session = state.session.lock();
     let uploads = state.uploads.lock();
+    // Se copia una vez: pedir el candado dos veces en la misma expresión lo traba.
+    let mic = state.mic.lock().clone();
     Status {
         recording: session.is_some(),
         paused: session.as_ref().map(|s| s.is_paused()).unwrap_or(false),
@@ -390,7 +432,8 @@ fn get_status(state: State<AppState>) -> Status {
             .as_ref()
             .map(|s| s.screen_frames.load(std::sync::atomic::Ordering::Relaxed))
             .unwrap_or(0),
-        mic_peak: state.mic.lock().as_ref().map(|m| m.take_peak()).unwrap_or(0.0),
+        mic_peak: mic.as_ref().map(|m| m.take_peak()).unwrap_or(0.0),
+        mic_silent_ms: session.as_ref().map(|s| mic_silence(mic.as_ref(), s)).unwrap_or(0),
         camera_active: state
             .cam_shared
             .active
@@ -491,6 +534,28 @@ fn transcribed(dirs: Vec<String>) -> Vec<String> {
 fn set_bubble(app: tauri::AppHandle, visible: bool) -> CmdResult<()> {
     let w = app.get_webview_window("bubble").ok_or("sin burbuja")?;
     if visible { w.show() } else { w.hide() }.map_err(err)
+}
+
+/// Muestra u oculta la barra flotante con el tiempo de grabación. La primera vez
+/// va arriba y al centro; después queda donde la dejó el usuario.
+#[tauri::command]
+fn set_bar(app: tauri::AppHandle, visible: bool) -> CmdResult<()> {
+    static PLACED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    let w = app.get_webview_window("bar").ok_or("sin barra")?;
+    if !visible {
+        return w.hide().map_err(err);
+    }
+    // Si se desconectó el monitor donde estaba, se vuelve a ubicar.
+    let lost = w.current_monitor().ok().flatten().is_none();
+    if lost || !PLACED.swap(true, std::sync::atomic::Ordering::Relaxed) {
+        if let (Ok(Some(m)), Ok(size)) = (w.primary_monitor(), w.outer_size()) {
+            let (pos, area) = (m.position(), m.size());
+            let x = pos.x + (area.width as i32 - size.width as i32) / 2;
+            let y = pos.y + (16.0 * m.scale_factor()) as i32;
+            let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
+        }
+    }
+    w.show().map_err(err)
 }
 
 /// Excluye las ventanas de Dualrec de la captura de pantalla
@@ -706,7 +771,8 @@ fn main() {
                 });
             }
             if std::env::var("DUALREC_NO_PROTECT").is_err() {
-                for label in ["main", "bubble"] {
+                // La barra queda afuera siempre: es un control, no parte del video.
+                for label in ["main", "bubble", "bar"] {
                     if let Some(w) = app.get_webview_window(label) {
                         let _ = w.set_content_protected(true);
                     }
@@ -744,6 +810,9 @@ fn main() {
             resume_recording,
             stop_recording,
             get_status,
+            get_bar_status,
+            set_bar,
+            sleep_ms,
             list_recordings,
             open_folder,
             copy_text,

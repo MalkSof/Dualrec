@@ -6,10 +6,10 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::SampleFormat;
 use crossbeam_channel::Sender;
 use parking_lot::Mutex;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::thread::JoinHandle;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 fn device_name(d: &cpal::Device) -> Option<String> {
     d.description().ok().map(|x| x.name().to_string())
@@ -42,14 +42,57 @@ pub enum AudioSource {
     SystemLoopback,
 }
 
+/// Por debajo de este pico (unos -54 dB) se considera que no llega sonido: un
+/// micrófono prendido capta más que eso aunque nadie hable.
+const SILENCE_PEAK: f32 = 0.002;
+
+/// Nivel de una fuente de audio, compartido entre el hilo de captura y la interfaz.
+struct Meter {
+    /// Pico reciente (0..1) como bits de f32. Uno por lector: leer lo reinicia.
+    main: AtomicU32,
+    bar: AtomicU32,
+    opened: Instant,
+    /// Último momento con sonido, en ms desde `opened`.
+    last_sound_ms: AtomicU64,
+}
+
+impl Meter {
+    fn new() -> Self {
+        Self {
+            main: AtomicU32::new(0),
+            bar: AtomicU32::new(0),
+            opened: Instant::now(),
+            last_sound_ms: AtomicU64::new(0),
+        }
+    }
+
+    fn push(&self, max: f32) {
+        for peak in [&self.main, &self.bar] {
+            if max > f32::from_bits(peak.load(Ordering::Relaxed)) {
+                peak.store(max.to_bits(), Ordering::Relaxed);
+            }
+        }
+        if max > SILENCE_PEAK {
+            self.last_sound_ms.store(self.now_ms(), Ordering::Relaxed);
+        }
+    }
+
+    fn now_ms(&self) -> u64 {
+        self.opened.elapsed().as_millis() as u64
+    }
+
+    fn silent_ms(&self) -> u64 {
+        self.now_ms().saturating_sub(self.last_sound_ms.load(Ordering::Relaxed))
+    }
+}
+
 type Sink = Arc<Mutex<Option<Sender<Vec<f32>>>>>;
 
 pub struct AudioCapture {
     pub name: String,
     pub rate: u32,
     pub channels: u16,
-    /// Pico reciente (0..1) como bits de f32, para el medidor de nivel.
-    peak: Arc<AtomicU32>,
+    meter: Arc<Meter>,
     sink: Sink,
     stop: Arc<AtomicBool>,
     thread: Option<JoinHandle<()>>,
@@ -57,17 +100,17 @@ pub struct AudioCapture {
 
 impl AudioCapture {
     pub fn open(source: AudioSource) -> Result<Self> {
-        let peak = Arc::new(AtomicU32::new(0));
+        let meter = Arc::new(Meter::new());
         let sink: Sink = Arc::new(Mutex::new(None));
         let stop = Arc::new(AtomicBool::new(false));
         let (ready_tx, ready_rx) = crossbeam_channel::bounded::<Result<(String, u32, u16)>>(1);
-        let (peak_t, sink_t, stop_t) = (peak.clone(), sink.clone(), stop.clone());
+        let (meter_t, sink_t, stop_t) = (meter.clone(), sink.clone(), stop.clone());
 
         // El stream de cpal no es `Send`: vive entero dentro de este hilo.
         let thread = std::thread::Builder::new()
             .name("dualrec-audio".into())
             .spawn(move || {
-                let built = build_stream(&source, peak_t, sink_t);
+                let built = build_stream(&source, meter_t, sink_t);
                 let stream = match built {
                     Ok((stream, name, rate, channels)) => {
                         let _ = ready_tx.send(Ok((name, rate, channels)));
@@ -89,7 +132,7 @@ impl AudioCapture {
                 name,
                 rate,
                 channels,
-                peak,
+                meter,
                 sink,
                 stop,
                 thread: Some(thread),
@@ -116,7 +159,17 @@ impl AudioCapture {
 
     /// Devuelve el pico acumulado desde la última lectura y lo reinicia.
     pub fn take_peak(&self) -> f32 {
-        f32::from_bits(self.peak.swap(0, Ordering::Relaxed))
+        f32::from_bits(self.meter.main.swap(0, Ordering::Relaxed))
+    }
+
+    /// Igual que `take_peak`, para la barra flotante (cada ventana lee el suyo).
+    pub fn take_bar_peak(&self) -> f32 {
+        f32::from_bits(self.meter.bar.swap(0, Ordering::Relaxed))
+    }
+
+    /// Cuánto hace que no llega sonido (también cuenta si el dispositivo dejó de entregar).
+    pub fn silent_ms(&self) -> u64 {
+        self.meter.silent_ms()
     }
 }
 
@@ -130,7 +183,7 @@ impl Drop for AudioCapture {
     }
 }
 
-fn deliver(data: &[f32], peak: &AtomicU32, sink: &Sink) {
+fn deliver(data: &[f32], meter: &Meter, sink: &Sink) {
     let mut max = 0f32;
     for s in data {
         let a = s.abs();
@@ -138,10 +191,7 @@ fn deliver(data: &[f32], peak: &AtomicU32, sink: &Sink) {
             max = a;
         }
     }
-    let prev = f32::from_bits(peak.load(Ordering::Relaxed));
-    if max > prev {
-        peak.store(max.to_bits(), Ordering::Relaxed);
-    }
+    meter.push(max);
     if let Some(tx) = sink.lock().as_ref() {
         let _ = tx.try_send(data.to_vec());
     }
@@ -149,7 +199,7 @@ fn deliver(data: &[f32], peak: &AtomicU32, sink: &Sink) {
 
 fn build_stream(
     source: &AudioSource,
-    peak: Arc<AtomicU32>,
+    meter: Arc<Meter>,
     sink: Sink,
 ) -> Result<(cpal::Stream, String, u32, u16)> {
     let host = cpal::default_host();
@@ -193,7 +243,7 @@ fn build_stream(
     let stream = match format {
         SampleFormat::F32 => device.build_input_stream(
             config,
-            move |data: &[f32], _: &cpal::InputCallbackInfo| deliver(data, &peak, &sink),
+            move |data: &[f32], _: &cpal::InputCallbackInfo| deliver(data, &meter, &sink),
             on_error,
             None,
         ),
@@ -204,7 +254,7 @@ fn build_stream(
                 move |data: &[i16], _: &cpal::InputCallbackInfo| {
                     buf.clear();
                     buf.extend(data.iter().map(|s| *s as f32 / 32768.0));
-                    deliver(&buf, &peak, &sink);
+                    deliver(&buf, &meter, &sink);
                 },
                 on_error,
                 None,
@@ -218,4 +268,28 @@ fn build_stream(
         .play()
         .map_err(|e| anyhow!("No se pudo iniciar el audio de «{name}»: {e}"))?;
     Ok((stream, name, rate, channels))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn each_window_reads_its_own_peak() {
+        let m = Meter::new();
+        m.push(0.5);
+        m.push(0.2);
+        assert_eq!(f32::from_bits(m.main.swap(0, Ordering::Relaxed)), 0.5);
+        assert_eq!(f32::from_bits(m.bar.load(Ordering::Relaxed)), 0.5);
+    }
+
+    #[test]
+    fn only_real_sound_resets_the_silence() {
+        let m = Meter::new();
+        std::thread::sleep(Duration::from_millis(40));
+        m.push(0.0005);
+        assert!(m.silent_ms() >= 40);
+        m.push(0.1);
+        assert!(m.silent_ms() < 40);
+    }
 }
